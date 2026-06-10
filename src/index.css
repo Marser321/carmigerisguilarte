@@ -1,0 +1,124 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  /* Marca Carmigeli (Luxury Dark / Gold & Champagne) */
+  --bg-carmigeli: HSL(224, 25%, 10%);
+  --text-carmigeli: HSL(210, 15%, 85%);
+  --text-carmigeli-h: HSL(0, 0%, 100%);
+  --accent-gold: HSL(45, 55%, 60%);
+  --accent-gold-light: HSL(45, 60%, 75%);
+  --accent-gold-bg: rgba(212, 175, 55, 0.08);
+  
+  /* Marca Contigo Plus (Deep Teal / Emerald & Cream) */
+  --bg-contigo: HSL(168, 44%, 10%);
+  --text-contigo: HSL(160, 15%, 85%);
+  --text-contigo-h: HSL(0, 0%, 100%);
+  --accent-teal: HSL(168, 55%, 50%);
+  --accent-teal-light: HSL(168, 60%, 70%);
+  --accent-teal-bg: rgba(20, 184, 166, 0.08);
+
+  /* Configuración Activa (Por defecto: Carmigeli) */
+  --bg: var(--bg-carmigeli);
+  --text: var(--text-carmigeli);
+  --text-h: var(--text-carmigeli-h);
+  --accent: var(--accent-gold);
+  --accent-light: var(--accent-gold-light);
+  --accent-bg: var(--accent-gold-bg);
+  --border-sutil: hsla(0, 0%, 100%, 0.08);
+  
+  /* Tipografía */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-heading: 'Outfit', system-ui, -apple-system, sans-serif;
+
+  /* Transiciones Premium */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* Soporte para el Tema Contigo Plus */
+[data-theme="contigo"] {
+  --bg: var(--bg-contigo);
+  --text: var(--text-contigo);
+  --text-h: var(--text-contigo-h);
+  --accent: var(--accent-teal);
+  --accent-light: var(--accent-teal-light);
+  --accent-bg: var(--accent-teal-bg);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Textura de Grano Fotográfico (Atmospheric Filter) */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--text-h);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* Glassmorphism Utilidades */
+.glass-panel {
+  background: hsla(224, 25%, 12%, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-sutil);
+  border-radius: 20px;
+}
+
+[data-theme="contigo"] .glass-panel {
+  background: hsla(168, 44%, 12%, 0.65);
+}
+
+/* Scrollbar Estilizado */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: hsla(0, 0%, 100%, 0.15);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Soporte para Accesibilidad (Reduced Motion) */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
