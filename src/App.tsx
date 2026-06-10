@@ -21,6 +21,7 @@ import {
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import './App.css';
 import Preloader from './components/Preloader';
+import ServiceStoryRail from './components/ServiceStoryRail';
 import SmoothScroll from './components/SmoothScroll';
 import { siteConfig } from './config/siteConfig';
 import { defaultLocale, homeContent, type Locale } from './content/homeContent';
@@ -176,6 +177,8 @@ function App() {
               </div>
             ))}
           </section>
+
+          <ServiceStoryRail content={content.storyRail} locale={locale} />
 
           <section
             id="servicios"

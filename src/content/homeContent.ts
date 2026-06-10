@@ -16,6 +16,18 @@ interface ServicePath {
   cta: string;
 }
 
+interface StoryScene {
+  icon: ServiceIcon;
+  mediaId: string;
+  kicker: string;
+  title: string;
+  body: string;
+  insightTitle: string;
+  insightBody: string;
+  cta: string;
+  visualLabel: string;
+}
+
 interface MethodStep {
   verb: string;
   title: string;
@@ -64,6 +76,13 @@ export interface HomeContent {
     title: string;
     body: string;
     paths: ServicePath[];
+  };
+  storyRail: {
+    eyebrow: string;
+    title: string;
+    body: string;
+    progressLabel: string;
+    scenes: StoryScene[];
   };
   method: {
     eyebrow: string;
@@ -169,6 +188,47 @@ export const homeContent: Record<Locale, HomeContent> = {
           title: 'Protección patrimonial',
           body: 'Orientación sobre coberturas y seguros para cuidar a tu familia y lo que vas construyendo.',
           cta: 'Revisar protección',
+        },
+      ],
+    },
+    storyRail: {
+      eyebrow: 'Recorrido guiado',
+      title: 'Una decisión abre la siguiente.',
+      body: 'Antes de elegir una solución, conviene mirar la ruta completa: qué ordenar, qué planificar y qué proteger.',
+      progressLabel: 'Etapa',
+      scenes: [
+        {
+          icon: 'finances',
+          mediaId: 'financial-clarity-placeholder',
+          kicker: 'Ordenar',
+          title: 'Primero bajamos el ruido.',
+          body: 'La conversación empieza por entender tu etapa actual, tus prioridades y la información que hace falta para avanzar con más calma.',
+          insightTitle: 'Ventana de claridad',
+          insightBody: 'No se trata de presión. Se trata de saber qué necesita atención primero.',
+          cta: 'Empezar por claridad',
+          visualLabel: 'Documentos, mapa y luz cálida',
+        },
+        {
+          icon: 'home',
+          mediaId: 'real-estate-decision-placeholder',
+          kicker: 'Planificar',
+          title: 'La vivienda se piensa con contexto.',
+          body: 'Comprar una casa no es una decisión aislada. Se conecta con tus números, tu momento familiar y el mercado real de Florida.',
+          insightTitle: 'Ventana de criterio',
+          insightBody: 'Prepararte también es decidir con calma antes de moverte.',
+          cta: 'Preparar mi ruta',
+          visualLabel: 'Llaves, líneas de casa y cristal',
+        },
+        {
+          icon: 'protection',
+          mediaId: 'family-protection-placeholder',
+          kicker: 'Proteger',
+          title: 'Lo que construyes necesita cuidado.',
+          body: 'Cuando una decisión financiera o inmobiliaria avanza, también cambia lo que conviene proteger para tu familia.',
+          insightTitle: 'Ventana de continuidad',
+          insightBody: 'Construir sin proteger deja una parte importante abierta.',
+          cta: 'Revisar protección',
+          visualLabel: 'Hogar, cobertura y calma',
         },
       ],
     },
@@ -332,6 +392,47 @@ export const homeContent: Record<Locale, HomeContent> = {
           title: 'Family Protection',
           body: 'Guidance around coverage and insurance to care for your family and what you are building.',
           cta: 'Review Protection',
+        },
+      ],
+    },
+    storyRail: {
+      eyebrow: 'Guided Path',
+      title: 'One decision opens the next.',
+      body: 'Before choosing a solution, it helps to see the full path: what to organize, what to plan, and what to protect.',
+      progressLabel: 'Stage',
+      scenes: [
+        {
+          icon: 'finances',
+          mediaId: 'financial-clarity-placeholder',
+          kicker: 'Organize',
+          title: 'First, we lower the noise.',
+          body: 'The conversation starts by understanding your current stage, priorities, and the information needed to move forward calmly.',
+          insightTitle: 'Clarity Window',
+          insightBody: 'This is not about pressure. It is about knowing what needs attention first.',
+          cta: 'Start With Clarity',
+          visualLabel: 'Documents, map, and warm light',
+        },
+        {
+          icon: 'home',
+          mediaId: 'real-estate-decision-placeholder',
+          kicker: 'Plan',
+          title: 'A home decision needs context.',
+          body: 'Buying a home is not isolated. It connects with your numbers, your family stage, and the real Florida market.',
+          insightTitle: 'Judgment Window',
+          insightBody: 'Preparation is also a way to decide calmly before you move.',
+          cta: 'Prepare My Path',
+          visualLabel: 'Keys, home lines, and glass',
+        },
+        {
+          icon: 'protection',
+          mediaId: 'family-protection-placeholder',
+          kicker: 'Protect',
+          title: 'What you build deserves care.',
+          body: 'When a financial or real estate decision moves forward, what should be protected for your family changes too.',
+          insightTitle: 'Continuity Window',
+          insightBody: 'Building without protection leaves an important part open.',
+          cta: 'Review Protection',
+          visualLabel: 'Home, coverage, and calm',
         },
       ],
     },
