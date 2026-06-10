@@ -21,6 +21,8 @@
   --bg: var(--bg-carmigeli);
   --text: var(--text-carmigeli);
   --text-h: var(--text-carmigeli-h);
+  --text-soft: hsla(210, 18%, 86%, 0.78);
+  --text-muted: hsla(210, 18%, 86%, 0.58);
   --accent: var(--accent-gold);
   --accent-light: var(--accent-gold-light);
   --accent-bg: var(--accent-gold-bg);
@@ -51,6 +53,11 @@
   padding: 0;
 }
 
+html {
+  color-scheme: dark;
+  background: var(--bg);
+}
+
 body {
   font-family: var(--font-sans);
   color: var(--text);
@@ -61,6 +68,7 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: rgba(244, 229, 188, 0.18);
 }
 
 /* Textura de Grano Fotográfico (Atmospheric Filter) */
@@ -82,7 +90,15 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--text-h);
   font-weight: 500;
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
 }
 
 /* Glassmorphism Utilidades */
@@ -91,7 +107,7 @@ h1, h2, h3, h4, h5, h6 {
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-sutil);
-  border-radius: 20px;
+  border-radius: 8px;
 }
 
 [data-theme="contigo"] .glass-panel {

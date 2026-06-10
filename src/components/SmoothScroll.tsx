@@ -1,48 +1,58 @@
-import { useEffect, useRef } from 'react';
-import Lenis from 'lenis';
+import { useRef, type ReactNode } from 'react';
+import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
 
-// Registrar el plugin de GSAP ScrollTrigger obligatorio
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 interface SmoothScrollProps {
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
 export function SmoothScroll({ children }: SmoothScrollProps) {
   const lenisRef = useRef<Lenis | null>(null);
 
-  useEffect(() => {
-    // Configuración y arranque de Lenis
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      orientation: 'vertical',
-      gestureOrientation: 'vertical',
-      smoothWheel: true,
-      wheelMultiplier: 1,
-      touchMultiplier: 1.5,
-    });
+  useGSAP(
+    () => {
+      const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)',
+      ).matches;
 
-    lenisRef.current = lenis;
+      if (prefersReducedMotion) {
+        return;
+      }
 
-    // Actualizar ScrollTrigger en cada evento de scroll de Lenis
-    lenis.on('scroll', ScrollTrigger.update);
+      const lenis = new Lenis({
+        duration: 1.2,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothWheel: true,
+        wheelMultiplier: 1,
+        touchMultiplier: 1.5,
+      });
 
-    // Integrar la función de requestAnimationFrame (raf) de Lenis con el ticker de GSAP
-    const updatePhysics = (time: number) => {
-      lenis.raf(time * 1000);
-    };
-    
-    gsap.ticker.add(updatePhysics);
-    gsap.ticker.lagSmoothing(0);
+      lenisRef.current = lenis;
+      lenis.on('scroll', ScrollTrigger.update);
 
-    return () => {
-      lenis.destroy();
-      gsap.ticker.remove(updatePhysics);
-    };
-  }, []);
+      const updatePhysics = (time: number) => {
+        lenis.raf(time * 1000);
+      };
+
+      gsap.ticker.add(updatePhysics);
+      gsap.ticker.lagSmoothing(0);
+
+      return () => {
+        lenis.off('scroll', ScrollTrigger.update);
+        lenis.destroy();
+        lenisRef.current = null;
+        gsap.ticker.remove(updatePhysics);
+        ScrollTrigger.refresh();
+      };
+    },
+    { dependencies: [] },
+  );
 
   return <>{children}</>;
 }
