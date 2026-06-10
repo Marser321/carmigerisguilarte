@@ -2,6 +2,37 @@
 
 Fecha: 2026-06-10
 
+## Modulo Cerrado - Website Core 5 Con Router Ligero
+
+- Se reorganizo la SPA como website modular con cinco rutas reales: `/`, `/finanzas`, `/real-estate`, `/seguros` y `/contigo-plus`.
+- Se creo `src/content/siteContent.ts` con `RouteId`, `SiteRoute`, `siteRoutes` y `pageContent: Record<Locale, Record<RouteId, PageContent>>`.
+- Se implemento router interno con History API en `src/App.tsx`: `pushState`, `popstate`, enlace activo, scroll top por cambio de ruta y soporte para anchors como `#agenda`.
+- La home quedo como portal editorial: hero, confianza, rail narrativo, preview de caminos, teaser de Contigo Plus y agenda compartida.
+- Las paginas internas concentran alcance, proceso, disclaimers y CTA sin colapsar todo el contenido en una sola landing.
+- `Real Estate` y `Seguros` reutilizan el bloque de credenciales/licencias visibles; Contigo Plus usa tema teal mediante `data-theme="contigo"` y copy educativo.
+- Los CTAs globales e internos siguen llevando a `#agenda`; no se simula calendario, captura de leads ni integracion externa.
+
+## Validacion Website Core 5
+
+- `npm run lint` paso.
+- `npm run build` paso. Vite emitio solo la advertencia de bundle mayor a 500 kB por las librerias de animacion.
+- `npm audit --audit-level=moderate` paso con 0 vulnerabilidades.
+- Busqueda de terminos vetados en `src` e `index.html` no devolvio coincidencias.
+- Verificacion en navegador integrado:
+  - Las cinco rutas directas cargan con `document.title`, `html lang`, H1 y nav activo correctos.
+  - Click SPA desde Home a `/real-estate` funciona con `pushState`.
+  - Toggle EN actualiza `html lang` y el copy/titulo de ruta.
+  - CTA principal navega a `#agenda` en pagina interna.
+  - Mobile 390px: rutas sin overflow horizontal de pagina (`scrollWidth` igual a `clientWidth`).
+
+## Siguiente Modulo Recomendado
+
+- Configurar fallback de hosting para que rutas profundas sirvan `index.html` en produccion estatica.
+- Convertir cada pagina interna en una experiencia mas rica con assets reales o generados desde `mediaManifest`.
+- Crear la landing completa de Contigo Plus cuando se definan oferta, terminos y flujo de evaluacion.
+- Conectar calendario oficial en `siteConfig.bookingEmbedUrl` y cambiar `bookingProvider`.
+- Completar numeros de licencia y enlaces oficiales de verificacion en `siteConfig`.
+
 ## Tarea Cerrada
 
 - Se inicializó Git y se creó baseline en `c15ad26` antes de modificar la app.
@@ -16,7 +47,7 @@ Fecha: 2026-06-10
 
 ## Decisiones Fijadas
 
-- V1 es solo la home de Carmigeli Guilarte; Contigo Plus queda como teaser y siguiente fase.
+- Actualizacion Core 5: la app ya no es solo home; queda como website modular con cinco rutas y Contigo Plus como pagina independiente inicial.
 - La experiencia es Spanish-first con toggle completo a inglés.
 - No se usan fotografías en V1; el hero usa un mapa visual de decisiones con iconos y líneas.
 - El CTA principal siempre navega a `#agenda`.
