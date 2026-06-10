@@ -199,7 +199,7 @@ export const homeContent: Record<Locale, HomeContent> = {
       scenes: [
         {
           icon: 'finances',
-          mediaId: 'financial-clarity-placeholder',
+          mediaId: 'financial-clarity-v1',
           kicker: 'Ordenar',
           title: 'Primero bajamos el ruido.',
           body: 'La conversación empieza por entender tu etapa actual, tus prioridades y la información que hace falta para avanzar con más calma.',
@@ -210,7 +210,7 @@ export const homeContent: Record<Locale, HomeContent> = {
         },
         {
           icon: 'home',
-          mediaId: 'real-estate-decision-placeholder',
+          mediaId: 'real-estate-decision-v1',
           kicker: 'Planificar',
           title: 'La vivienda se piensa con contexto.',
           body: 'Comprar una casa no es una decisión aislada. Se conecta con tus números, tu momento familiar y el mercado real de Florida.',
@@ -221,7 +221,7 @@ export const homeContent: Record<Locale, HomeContent> = {
         },
         {
           icon: 'protection',
-          mediaId: 'family-protection-placeholder',
+          mediaId: 'family-protection-v1',
           kicker: 'Proteger',
           title: 'Lo que construyes necesita cuidado.',
           body: 'Cuando una decisión financiera o inmobiliaria avanza, también cambia lo que conviene proteger para tu familia.',
@@ -403,7 +403,7 @@ export const homeContent: Record<Locale, HomeContent> = {
       scenes: [
         {
           icon: 'finances',
-          mediaId: 'financial-clarity-placeholder',
+          mediaId: 'financial-clarity-v1',
           kicker: 'Organize',
           title: 'First, we lower the noise.',
           body: 'The conversation starts by understanding your current stage, priorities, and the information needed to move forward calmly.',
@@ -414,7 +414,7 @@ export const homeContent: Record<Locale, HomeContent> = {
         },
         {
           icon: 'home',
-          mediaId: 'real-estate-decision-placeholder',
+          mediaId: 'real-estate-decision-v1',
           kicker: 'Plan',
           title: 'A home decision needs context.',
           body: 'Buying a home is not isolated. It connects with your numbers, your family stage, and the real Florida market.',
@@ -425,7 +425,7 @@ export const homeContent: Record<Locale, HomeContent> = {
         },
         {
           icon: 'protection',
-          mediaId: 'family-protection-placeholder',
+          mediaId: 'family-protection-v1',
           kicker: 'Protect',
           title: 'What you build deserves care.',
           body: 'When a financial or real estate decision moves forward, what should be protected for your family changes too.',

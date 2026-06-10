@@ -35,6 +35,11 @@ import SmoothScroll from './components/SmoothScroll';
 import { siteConfig } from './config/siteConfig';
 import { defaultLocale, homeContent, type HomeContent, type Locale } from './content/homeContent';
 import {
+  getRouteVisualMedia,
+  type MediaManifestItem,
+  type VisualRouteId,
+} from './content/mediaManifest';
+import {
   getRouteIdFromPath,
   pageContent,
   siteRoutes,
@@ -561,15 +566,18 @@ function TrustStrip({ content }: { content: HomeContent }) {
 
 function DetailVisual({ page, routeId }: { page: PageContent; routeId: RouteId }) {
   const Icon = routeIcons[routeId];
+  const media = getRouteVisualMedia(routeId as VisualRouteId);
+  const hasMedia = Boolean(media?.src);
 
   return (
     <motion.div
-      className="detail-visual"
+      className={`detail-visual${hasMedia ? ' detail-visual-has-media' : ''}`}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease: 'easeOut' }}
-      aria-label={page.visual.label}
+      aria-label={media?.alt ?? page.visual.label}
     >
+      <VisualMediaImage media={media} className="detail-visual-image" loading="eager" />
       <span className="detail-visual-frame" aria-hidden="true" />
       <span className="detail-visual-line detail-visual-line-a" aria-hidden="true" />
       <span className="detail-visual-line detail-visual-line-b" aria-hidden="true" />
@@ -580,6 +588,24 @@ function DetailVisual({ page, routeId }: { page: PageContent; routeId: RouteId }
       <h2>{page.visual.title}</h2>
       <p>{page.visual.body}</p>
     </motion.div>
+  );
+}
+
+function VisualMediaImage({
+  media,
+  className,
+  loading,
+}: {
+  media?: MediaManifestItem;
+  className: string;
+  loading: 'eager' | 'lazy';
+}) {
+  if (!media?.src) {
+    return null;
+  }
+
+  return (
+    <img className={className} src={media.src} alt="" loading={loading} aria-hidden="true" />
   );
 }
 
@@ -718,8 +744,19 @@ function SectionIntro({ eyebrow, title, body, titleId }: SectionIntroProps) {
 }
 
 function DecisionMap({ content }: { content: HomeContent }) {
+  const media = getRouteVisualMedia('home');
+
   return (
     <div className="decision-map" aria-label={content.map.center}>
+      {media?.src ? (
+        <img
+          className="decision-map-media"
+          src={media.src}
+          alt=""
+          loading="eager"
+          aria-hidden="true"
+        />
+      ) : null}
       <div className="map-lines" aria-hidden="true">
         <span />
         <span />

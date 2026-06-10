@@ -247,3 +247,23 @@ Secuencia recomendada:
 - Ninguna imagen generada contiene texto legible, marcas, números financieros ni promesas visuales.
 - Cada asset tiene `alt` o `alt=""` si es decorativo.
 - El CTA principal sigue siendo `#agenda`.
+
+## Generated Assets V1 - 2026-06-10
+
+Primer set de imagenes estaticas generado e integrado en `src/assets/generated/`.
+Los prompts base se mantienen en `src/content/mediaManifest.ts` como fuente operativa.
+
+Assets:
+
+- `home-decision-map-v1.webp`: hero/decision map para home.
+- `financial-clarity-v1.webp`: claridad financiera para rail y pagina `/finanzas`.
+- `real-estate-decision-v1.webp`: decision inmobiliaria para rail y pagina `/real-estate`.
+- `family-protection-v1.webp`: proteccion patrimonial para rail y pagina `/seguros`.
+- `contigo-plus-platform-v1.webp`: plataforma educativa abstracta para `/contigo-plus`.
+
+Estado:
+
+- `mediaManifest` marca los cinco assets como `status: 'generated'`.
+- Los placeholders anteriores se conservan como referencias planificadas y fallback conceptual.
+- Los prompts de video-loop quedan registrados como `videoPrompt` para un modulo posterior.
+- No se generaron videos reales en esta fase.

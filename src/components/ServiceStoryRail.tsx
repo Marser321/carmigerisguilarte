@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown, ChevronRight, Home, ShieldCheck, WalletCards } from 'lucide-react';
 import { useRef } from 'react';
 import GlassInsightWindow from './GlassInsightWindow';
-import { mediaManifest } from '../content/mediaManifest';
+import { getMediaAsset } from '../content/mediaManifest';
 import type { HomeContent, Locale } from '../content/homeContent';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -111,11 +111,26 @@ export function ServiceStoryRail({ content, locale }: ServiceStoryRailProps) {
       <div ref={railRef} className="story-rail-track">
         {content.scenes.map((scene, index) => {
           const Icon = sceneIcons[scene.icon];
-          const media = mediaManifest[scene.mediaId];
+          const media = getMediaAsset(scene.mediaId);
+          const hasMedia = Boolean(media?.src);
 
           return (
             <article className="story-scene" key={scene.mediaId}>
-              <div className={`story-visual story-visual-${scene.icon}`} aria-label={media.alt}>
+              <div
+                className={`story-visual story-visual-${scene.icon}${
+                  hasMedia ? ' story-visual-has-media' : ''
+                }`}
+                aria-label={media?.alt ?? scene.visualLabel}
+              >
+                {media?.src ? (
+                  <img
+                    className="story-visual-image"
+                    src={media.src}
+                    alt=""
+                    loading="lazy"
+                    aria-hidden="true"
+                  />
+                ) : null}
                 <span className="story-visual-line story-visual-line-a" />
                 <span className="story-visual-line story-visual-line-b" />
                 <span className="story-visual-line story-visual-line-c" />

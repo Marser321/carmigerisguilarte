@@ -2,6 +2,32 @@
 
 Fecha: 2026-06-10
 
+## Modulo Cerrado - Service Visual Assets V1
+
+- Se generaron cinco assets WebP estaticos con `imagegen` built-in y se guardaron en `src/assets/generated/`.
+- Se amplio `src/content/mediaManifest.ts` con `usage`, `src`, `mobileSrc`, `videoPrompt` y rutas de assets por pagina.
+- Se conectaron imagenes al hero/mapa de home, `ServiceStoryRail` y `DetailVisual` con fallback CSS si falta `src`.
+- Se mantuvieron las composiciones de vidrio, lineas champagne, iconos Lucide y overlays para legibilidad.
+- No se generaron videos reales; los prompts de loops quedaron registrados como `videoPrompt`.
+
+## Validacion Service Visual Assets V1
+
+- `npm run lint` paso.
+- `npm run build` paso. Vite emitio solo la advertencia de bundle mayor a 500 kB por librerias de animacion.
+- `npm audit --audit-level=moderate` paso con 0 vulnerabilidades.
+- Busqueda de terminos vetados en `src` e `index.html` no devolvio coincidencias.
+- Verificacion en navegador integrado:
+  - `/`, `/finanzas`, `/real-estate`, `/seguros` y `/contigo-plus` cargan assets WebP correctos.
+  - Mobile 390px mantiene `scrollWidth` igual a `clientWidth` en las cinco rutas.
+  - CTA principal en `/real-estate` navega a `#agenda`.
+  - El toggle/rutas mantienen H1, title y nav activo esperados.
+
+## Siguiente Modulo Recomendado - Visuales
+
+- Curar variantes reales cuando lleguen fotos de Carmigeli y reemplazar via `status: 'replaced-by-real-photo'`.
+- Generar video loops reales desde `videoPrompt` solo si se acepta el coste/peso multimedia.
+- Crear crops 4:5 y 9:16 para tarjetas, social y futuras campanas.
+
 ## Modulo Cerrado - Website Core 5 Con Router Ligero
 
 - Se reorganizo la SPA como website modular con cinco rutas reales: `/`, `/finanzas`, `/real-estate`, `/seguros` y `/contigo-plus`.
