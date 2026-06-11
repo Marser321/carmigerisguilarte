@@ -1,6 +1,24 @@
 # Agent Handoff - Carmigeli Guilarte Home V1
 
-Fecha: 2026-06-10
+Fecha: 2026-06-11
+
+## Modulo Cerrado - Efecto Wow (Motion Polish)
+
+- Se implementaron los 15 items del plan "Efecto Wow" en 4 fases: splitter propio de texto (`SplitText.tsx` con variantes mask/scrub, aria-label y fallback reduced-motion), reveal enmascarado en hero y titulos de seccion, dibujo de lineas + pulso viajero en `DecisionMap` (pausado fuera de viewport, sin pulso en movil), manifiesto con palabras que se iluminan por scrub, barra de progreso de scroll, aurora theme-aware en heroes, parallax vertical de imagenes (`.parallax-img`), TrustStrip con regla dorada + wipe, header condensado al scroll, timeline dibujada en Metodo con badges encendidos, atmosfera teal hacia Contigo Plus, `CursorGlow.tsx` (solo pointer fino, sin reduced-motion), FAQ con apertura `grid-template-rows`, underline dibujado en `.text-link` y footer cortina (scrub GSAP `yPercent` 22→0 desktop / 10→0 compacto; se descarto el sticky puro porque `main` es transparente sobre el fondo del shell).
+- Extras integrados fuera del plan: `RouteTransition.tsx` (paneles de transicion de ruta), `useMagnetic.ts` (CTAs magneticos via `MagneticLink`) y `BrandSymbol.tsx` (isotipo SVG en header/transiciones).
+- Guardrails respetados: solo transform/opacity en scrubs, loops (aurora, pulso) pausados fuera de viewport, todo detras del check de `prefers-reduced-motion` (el `useGSAP` principal hace bail completo).
+
+## Validacion Efecto Wow
+
+- `npm run lint` paso.
+- `npm run build` paso (solo el warning conocido de bundle >500 kB por librerias de animacion).
+- Verificacion en navegador integrado (pestania oculta: rAF pausado, por lo que las animaciones visuales se validaron por estado de DOM/transform):
+  - Footer cortina: transform inicial 10% de la altura del footer y convergencia a ~0 al llegar al final con scroll real.
+  - Toggle EN: `html lang` cambia, los SplitText se re-splitean (0 palabras atascadas en opacity 0).
+  - Las 5 rutas cargan via SPA con title, H1 y nav activo correctos; `/contigo-plus` aplica `data-theme="contigo"`.
+  - Movil 390px: sin overflow horizontal (html y body).
+  - Consola limpia en todas las rutas y resizes.
+- Pendiente de revision humana: secuencia visual completa (preloader → hero → mapa) y suavidad de scrubs en un navegador visible — la pestania oculta del preview congela rAF y no permite observarla.
 
 ## Modulo Cerrado - Service Visual Assets V1
 

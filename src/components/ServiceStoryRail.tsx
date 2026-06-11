@@ -41,9 +41,7 @@ export function ServiceStoryRail({ content, locale }: ServiceStoryRailProps) {
       mediaQuery.add('(min-width: 1041px) and (prefers-reduced-motion: no-preference)', () => {
         const getDistance = () => Math.max(0, rail.scrollWidth - section.clientWidth);
 
-        gsap.to(rail, {
-          x: () => -getDistance(),
-          ease: 'none',
+        const tl = gsap.timeline({
           scrollTrigger: {
             trigger: section,
             start: 'top top',
@@ -53,6 +51,29 @@ export function ServiceStoryRail({ content, locale }: ServiceStoryRailProps) {
             anticipatePin: 1,
             invalidateOnRefresh: true,
           },
+        });
+
+        // Coordinated timeline operations
+        tl.to(rail, {
+          x: () => -getDistance(),
+          ease: 'none',
+        }, 0);
+
+        tl.to('.story-progress-bar-fill', {
+          scaleX: 1,
+          ease: 'none',
+        }, 0);
+
+        const images = section.querySelectorAll('.story-visual-image');
+        images.forEach((img) => {
+          tl.fromTo(img,
+            { x: '-8%' },
+            {
+              x: '8%',
+              ease: 'none',
+            },
+            0
+          );
         });
 
         gsap.fromTo(
@@ -106,6 +127,12 @@ export function ServiceStoryRail({ content, locale }: ServiceStoryRailProps) {
         <p className="eyebrow">{content.eyebrow}</p>
         <h2 id="story-rail-title">{content.title}</h2>
         <p>{content.body}</p>
+      </div>
+
+      <div className="story-progress-indicator" aria-hidden="true">
+        <div className="story-progress-bar">
+          <div className="story-progress-bar-fill" />
+        </div>
       </div>
 
       <div ref={railRef} className="story-rail-track">

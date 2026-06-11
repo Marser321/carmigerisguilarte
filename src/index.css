@@ -71,6 +71,26 @@ body {
   -webkit-tap-highlight-color: rgba(244, 229, 188, 0.18);
 }
 
+html,
+body,
+.site-shell,
+.site-header,
+.site-footer,
+.brand-mark,
+.language-switcher,
+.trust-strip,
+.trust-item,
+.glass-panel,
+.story-scene,
+.detail-visual,
+.button {
+  transition: 
+    background-color 0.8s var(--ease-smooth),
+    color 0.8s var(--ease-smooth),
+    border-color 0.8s var(--ease-smooth),
+    background 0.8s var(--ease-smooth);
+}
+
 /* Textura de Grano Fotográfico (Atmospheric Filter) */
 body::after {
   content: "";

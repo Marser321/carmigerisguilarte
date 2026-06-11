@@ -18,6 +18,22 @@ const contigoPlusPlatform = new URL(
   '../assets/generated/contigo-plus-platform-v1.webp',
   import.meta.url,
 ).href;
+const advisorConversation = new URL(
+  '../assets/generated/advisor-conversation-v2.webp',
+  import.meta.url,
+).href;
+const financialGuidance = new URL(
+  '../assets/generated/financial-guidance-v2.webp',
+  import.meta.url,
+).href;
+const homePlanning = new URL(
+  '../assets/generated/home-planning-v2.webp',
+  import.meta.url,
+).href;
+const familyProtectionConversation = new URL(
+  '../assets/generated/family-protection-conversation-v2.webp',
+  import.meta.url,
+).href;
 
 export type MediaService =
   | 'home'
@@ -27,7 +43,13 @@ export type MediaService =
   | 'contigo-plus';
 export type MediaKind = 'image' | 'video-loop' | 'placeholder';
 export type MediaStatus = 'planned' | 'generated' | 'approved' | 'replaced-by-real-photo';
-export type MediaUsage = 'hero' | 'story-scene' | 'service-card' | 'contigo';
+export type MediaUsage =
+  | 'hero'
+  | 'story-scene'
+  | 'service-card'
+  | 'contigo'
+  | 'about'
+  | 'possibility';
 export type VisualRouteId = 'home' | 'finanzas' | 'realEstate' | 'seguros' | 'contigoPlus';
 
 export interface MediaManifestItem {
@@ -71,13 +93,13 @@ export const mediaManifest: Record<string, MediaManifestItem> = {
     kind: 'image',
     usage: 'story-scene',
     aspect: '16:9',
-    alt: 'Calm Hispanic professional organizing financial planning documents at a dark desk.',
+    alt: 'Cinematic close-up of a professional Hispanic man looking tired at a dark desk.',
     prompt:
-      'Cinematic close-up of a Hispanic professional at a dark elegant desk in Central Florida, organizing personal finance documents with a notebook, a closed laptop, a warm table lamp, and a simple hand-drawn planning map, calm focused mood, premium editorial photography, shallow depth of field, realistic skin tones, dark navy and champagne color palette.',
+      'A close-up cinematic photo of a professional Hispanic man in Orlando looking tired, sitting at a dark elegant desk at night with an open laptop, warm gold and champagne light from the screen reflecting on his face, deep navy-black ambient background, realistic skin tones, film grain, highly detailed, raw styling, focused on emotional exhaustion, elegant composition with negative space for web typography, 8k resolution, no readable text on screen.',
     negativePrompt:
-      'No distress exaggeration, no debt letters, no visible account details, no before-and-after graphics, no financial rating graphics, no text overlays.',
+      'No readable text on screen, no debt letters, no visible account details, no before-and-after graphics, no bank logos, no financial rating graphics.',
     videoPrompt:
-      'Six-second seamless cinematic loop: thin champagne lines slowly align across a dark glass desk, papers and notebook remain softly out of focus, warm light moves gently left to right, calm financial planning mood, no text, no logos, no numbers.',
+      'Six-second seamless cinematic loop: warm gold light slowly shifts across the tired professional sitting at a dark desk, open laptop screen reflection moving gently on his face, calm emotional mood, no text, no logos, no numbers.',
     src: financialClarity,
     status: 'generated',
   },
@@ -87,13 +109,13 @@ export const mediaManifest: Record<string, MediaManifestItem> = {
     kind: 'image',
     usage: 'story-scene',
     aspect: '16:9',
-    alt: 'Hispanic couple reviewing a Central Florida home option with an advisor.',
+    alt: 'Hispanic family in car looking at their dream home in Florida.',
     prompt:
-      'Warm cinematic scene of a Hispanic couple reviewing a Central Florida home option with a trusted advisor at a glass table, soft evening light, subtle house model and keys in the foreground, elegant real estate office atmosphere, hopeful but grounded emotion, premium editorial photography, dark glass and champagne accents, shallow depth of field.',
+      'Cinematic atmospheric shot of a young Hispanic couple with a child sitting inside a car looking out the window at a beautiful modern suburban family home in Central Florida, soft rain droplets on the car window, warm golden light inside the house window, twilight background, deep navy and warm champagne gold accents, melancholic yet hopeful mood, depth of field, photorealistic, 8k, elegant composition.',
     negativePrompt:
-      'No sold sign, no promised outcome message, no mortgage rate numbers, no legal document text, no exaggerated luxury mansion, no readable documents, no logos, no text.',
+      'No sold sign, no mortgage rate numbers, no legal document text, no exaggerated luxury mansion, no readable documents, no bank logos, no text.',
     videoPrompt:
-      'Six-second seamless cinematic loop: a subtle outline of a Central Florida home appears as light travels along thin champagne architectural lines over dark glass, keys softly blurred in the foreground, no text, no logos, no numbers.',
+      'Six-second seamless cinematic loop: soft rain droplets slide down the car window reflecting twilight and warm golden light from a modern family home, couple silhouette sitting calmly inside, no text, no logos.',
     src: realEstateDecision,
     status: 'generated',
   },
@@ -103,13 +125,13 @@ export const mediaManifest: Record<string, MediaManifestItem> = {
     kind: 'image',
     usage: 'story-scene',
     aspect: '16:9',
-    alt: 'House keys and a closed folder on dark glass with a calm family setting behind.',
+    alt: 'Beautiful modern Florida house exterior at golden hour with family.',
     prompt:
-      'Cinematic close-up of hands placing house keys beside a clean closed insurance folder on a dark glass table, warm home light in the background, sense of calm family protection, premium editorial style, Central Florida residential mood, champagne highlights, realistic shadows, shallow depth of field.',
+      'A beautiful modern Florida house exterior during golden hour, a Hispanic family playing in the front yard with a dog, warm sunlight filtering through palm trees, deep twilight background, peaceful, safe, high-end real estate photography, editorial design, rich colors with champagne gold highlights, feeling of financial security and protection, elegant composition with balanced negative space, no readable text.',
     negativePrompt:
-      'No fear-based disaster imagery, no medical emergency, no policy numbers, no text overlays, no cartoon shield icons, no readable policy text, no logos, no numbers.',
+      'No fear-based disaster imagery, no medical emergency, no policy numbers, no text overlays, no readable policy text, no logos, no numbers.',
     videoPrompt:
-      'Six-second seamless cinematic loop: warm light passes over house keys and a clean closed folder on dark glass, a soft protective reflection appears and fades, no text, no logos, no numbers.',
+      'Six-second seamless cinematic loop: warm sunlight filters through palm trees in a modern Florida front yard during golden hour, gentle breeze moving leaves, warm home atmosphere, no text, no logos.',
     src: familyProtection,
     status: 'generated',
   },
@@ -119,14 +141,70 @@ export const mediaManifest: Record<string, MediaManifestItem> = {
     kind: 'image',
     usage: 'contigo',
     aspect: '16:9',
-    alt: 'Abstract teal and champagne glass pathway for the Contigo Plus education platform.',
+    alt: 'Warm and professional Hispanic female financial advisor with a client.',
     prompt:
-      'Abstract premium platform scene, layered translucent teal and champagne glass panels forming a guided pathway, subtle financial education workspace elements, calm human-centered technology atmosphere, dark emerald navy background, cinematic lighting, fine grain, refined and elegant, with negative space for UI overlays.',
+      'A professional and warm Hispanic female financial advisor with long dark hair, smiling gently, talking to a client in a modern, dark luxury office in Orlando, Florida, with soft warm golden and deep teal lighting accents, a large green plant in the background, elegant luxury minimalist aesthetic, high-end photography, soft focus, authentic emotion, 8k, negative space for layout balance, no readable text.',
     negativePrompt:
-      'No crypto imagery, no stock market charts, no visible app UI text, no neon gaming aesthetic, no financial rating graphics, no text, no logos, no numbers.',
+      'No app UI screenshots, no stock market charts, no crypto imagery, no visible app UI text, no financial rating graphics, no text, no logos.',
     videoPrompt:
-      'Six-second seamless loop: layered translucent teal and champagne glass panels gently open into a guided pathway, soft light travels forward, calm education platform atmosphere, no text, no logos, no numbers.',
+      'Six-second seamless loop: warm sunset light shifts gently in a modern office, a professional advisor converses calmly, soft out-of-focus plants and shadows, no text, no logos.',
     src: contigoPlusPlatform,
+    status: 'generated',
+  },
+  'advisor-conversation-v2': {
+    id: 'advisor-conversation-v2',
+    service: 'home',
+    kind: 'image',
+    usage: 'about',
+    aspect: '16:9',
+    alt: 'Professional Hispanic advisor calmly speaking with a client in a warm Central Florida office.',
+    prompt:
+      'Professional Hispanic female advisor calmly explaining a financial and home-planning path to a client across a dark glass desk in a refined modern office in Orlando, Florida, warm natural light, subtle architectural lines, plant in the background, premium editorial photography, negative space for website typography.',
+    negativePrompt:
+      'No visible words, no readable documents, no logos, no brand marks, no numbers, no financial charts, no certificates, no text overlays, no watermarks.',
+    src: advisorConversation,
+    status: 'generated',
+  },
+  'financial-guidance-v2': {
+    id: 'financial-guidance-v2',
+    service: 'financial-clarity',
+    kind: 'image',
+    usage: 'possibility',
+    aspect: '16:9',
+    alt: 'Hands organizing blank planning materials on a dark glass desk during a calm financial guidance conversation.',
+    prompt:
+      'Close cinematic scene of a Hispanic adult organizing personal finances with a trusted advisor nearby, hands arranging a notebook, simple folders, and a tablet on a dark glass desk, refined Central Florida office, warm lamp light, palm shadows, calm evening atmosphere.',
+    negativePrompt:
+      'No visible words, no readable papers, no logos, no numbers, no financial charts, no credit-score graphics, no text overlays, no watermarks.',
+    src: financialGuidance,
+    status: 'generated',
+  },
+  'home-planning-v2': {
+    id: 'home-planning-v2',
+    service: 'real-estate-decision',
+    kind: 'image',
+    usage: 'possibility',
+    aspect: '16:9',
+    alt: 'Hispanic couple reviewing a Central Florida home plan with an advisor in a warm real estate setting.',
+    prompt:
+      'Hispanic couple in a calm conversation with a trusted advisor about buying a home in Central Florida, reviewing a small house model and keys on a dark glass table, elegant real estate lounge, warm evening window light, premium cinematic editorial photography.',
+    negativePrompt:
+      'No visible words, no readable documents, no logos, no sold sign, no mortgage rates, no numbers, no financial charts, no text overlays, no watermarks.',
+    src: homePlanning,
+    status: 'generated',
+  },
+  'family-protection-conversation-v2': {
+    id: 'family-protection-conversation-v2',
+    service: 'family-protection',
+    kind: 'image',
+    usage: 'possibility',
+    aspect: '16:9',
+    alt: 'Hispanic family having a calm protection-planning conversation at home near sunset.',
+    prompt:
+      'Warm cinematic scene of a Hispanic family seated together at home during a calm protection-planning conversation, advisor shown as a listening presence, modern Central Florida interior at golden hour, palm shadows through a large window, premium editorial photography.',
+    negativePrompt:
+      'No visible words, no readable policy papers, no logos, no keys, no policy numbers, no disaster imagery, no medical emergency, no text overlays, no watermarks.',
+    src: familyProtectionConversation,
     status: 'generated',
   },
   'financial-clarity-placeholder': {
