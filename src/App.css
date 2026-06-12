@@ -3822,6 +3822,8 @@ summary:focus-visible {
 
 /* --- PREMIUM EXPERIENCE V4 --- */
 .route-transition {
+  --door-accent: rgba(244, 229, 188, 0.78);
+  --door-glow: rgba(244, 229, 188, 0.16);
   position: fixed;
   inset: 0;
   z-index: 99980;
@@ -3832,32 +3834,105 @@ summary:focus-visible {
   pointer-events: auto;
 }
 
-.route-transition-panels,
+.route-transition-doors,
 .route-transition-soft-fade {
   position: absolute;
   inset: 0;
 }
 
-.route-transition-panels {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.door-leaf {
+  position: absolute;
+  top: 0;
+  display: block;
+  width: 50.5%;
+  height: 100%;
 }
 
-.route-transition-panel {
-  position: relative;
-  display: block;
+.door-leaf-left {
+  left: 0;
   background:
-    radial-gradient(ellipse at 50% 16%, rgba(244, 229, 188, 0.09), transparent 38%),
+    radial-gradient(ellipse at 100% 18%, var(--door-glow), transparent 42%),
     linear-gradient(180deg, #0b0d12 0%, #080b11 52%, #0f1015 100%);
   box-shadow:
-    inset 1px 0 0 rgba(255, 255, 255, 0.04),
-    inset -1px 0 0 rgba(0, 0, 0, 0.34);
+    inset -2px 0 0 rgba(0, 0, 0, 0.4),
+    inset -28px 0 48px rgba(0, 0, 0, 0.3);
 }
 
-.route-transition-panel-middle {
+.door-leaf-right {
+  right: 0;
   background:
-    radial-gradient(ellipse at 50% 22%, rgba(244, 229, 188, 0.12), transparent 40%),
-    linear-gradient(180deg, #0c0d12 0%, #070a10 58%, #101115 100%);
+    radial-gradient(ellipse at 0% 18%, var(--door-glow), transparent 42%),
+    linear-gradient(180deg, #0b0d12 0%, #080b11 52%, #0f1015 100%);
+  box-shadow:
+    inset 2px 0 0 rgba(0, 0, 0, 0.4),
+    inset 28px 0 48px rgba(0, 0, 0, 0.3);
+}
+
+.door-arch-half {
+  position: absolute;
+  bottom: 8vh;
+  display: block;
+  width: min(36vw, 440px);
+  height: min(74vh, 680px);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.door-leaf-left .door-arch-half {
+  right: 0;
+  border: 1px solid var(--door-accent);
+  border-right: 0;
+  border-radius: 999px 0 0 8px;
+}
+
+.door-leaf-right .door-arch-half {
+  left: 0;
+  border: 1px solid var(--door-accent);
+  border-left: 0;
+  border-radius: 0 999px 8px 0;
+}
+
+.door-arch-half::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 1px solid var(--door-glow);
+  border-radius: inherit;
+}
+
+.door-leaf-left .door-arch-half::before {
+  border-right: 0;
+  right: 0;
+}
+
+.door-leaf-right .door-arch-half::before {
+  border-left: 0;
+  left: 0;
+}
+
+.door-seam {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 100%;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--door-accent) 28%,
+    var(--door-accent) 72%,
+    transparent
+  );
+  box-shadow: 0 0 26px 6px var(--door-glow);
+}
+
+.door-grain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
 .route-transition-soft-fade {
@@ -3876,19 +3951,28 @@ summary:focus-visible {
 }
 
 .route-transition-center .brand-symbol {
-  color: var(--accent-light);
+  color: var(--door-accent);
+}
+
+.route-transition-route {
+  display: inline-block;
+  color: var(--door-accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .route-transition-word {
   display: inline-block;
-  color: var(--accent-light);
+  color: var(--door-accent);
   font-family: var(--font-heading);
   font-size: clamp(2rem, 7vw, 5rem);
   font-weight: 650;
   letter-spacing: 0;
   text-shadow:
     0 18px 70px rgba(0, 0, 0, 0.48),
-    0 0 32px rgba(244, 229, 188, 0.16);
+    0 0 32px var(--door-glow);
 }
 
 .page-home::before,
@@ -3988,7 +4072,8 @@ summary:focus-visible {
   .story-visual-image,
   .detail-visual-image,
   .about-visual-image,
-  .route-transition-panel,
+  .door-leaf,
+  .door-seam,
   .route-transition-center,
   .route-transition-word,
   .brand-symbol-door,

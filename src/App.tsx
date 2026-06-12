@@ -98,8 +98,8 @@ const servicePortalBadges: Record<Locale, Record<RouteId, string>> = {
 };
 
 const routeTransitionTiming = {
-  closeMs: 460,
-  openMs: 620,
+  closeMs: 540,
+  openMs: 720,
   reducedMs: 120,
 } as const;
 
@@ -127,6 +127,7 @@ type InternalLinkHandler = (
 
 type RouteTransitionState = {
   label: string;
+  routeId: RouteId;
   phase: RouteTransitionPhase;
 };
 
@@ -179,7 +180,7 @@ function App() {
       isRouteTransitioning.current = true;
 
       if (prefersReducedMotion) {
-        setRouteTransition({ label, phase: 'closing' });
+        setRouteTransition({ label, routeId: nextRouteId, phase: 'closing' });
 
         const reducedTimer = window.setTimeout(() => {
           commitNavigation();
@@ -190,11 +191,11 @@ function App() {
         return;
       }
 
-      setRouteTransition({ label, phase: 'closing' });
+      setRouteTransition({ label, routeId: nextRouteId, phase: 'closing' });
 
       const closeTimer = window.setTimeout(() => {
         commitNavigation();
-        setRouteTransition({ label, phase: 'opening' });
+        setRouteTransition({ label, routeId: nextRouteId, phase: 'opening' });
 
         const openTimer = window.setTimeout(
           finishRouteTransition,
@@ -653,6 +654,14 @@ function App() {
       </AnimatePresence>
       <RouteTransition
         label={routeTransition?.label ?? ''}
+        routeName={
+          routeTransition
+            ? (siteRoutes.find((route) => route.id === routeTransition.routeId)?.label[
+                locale
+              ] ?? '')
+            : ''
+        }
+        routeId={routeTransition?.routeId ?? null}
         phase={routeTransition?.phase ?? null}
       />
 
