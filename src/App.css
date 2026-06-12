@@ -803,7 +803,7 @@
   filter: saturate(0.88) contrast(1.04);
 }
 
-.detail-visual > :not(.detail-visual-image):not(.detail-visual-frame):not(.detail-visual-line):not(.detail-portal-doors) {
+.detail-visual > :not(.detail-visual-image):not(.detail-visual-frame):not(.detail-visual-line):not(.detail-portal-doors):not(.domain-motif) {
   position: relative;
   z-index: 3;
 }
@@ -1617,10 +1617,103 @@
   right: 20px;
   bottom: 20px;
   z-index: 3;
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 13px;
   color: var(--portal-accent);
+  border: 1px solid color-mix(in srgb, var(--portal-accent) 34%, transparent);
+  border-radius: 8px;
   background: rgba(8, 10, 14, 0.62);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    0 16px 42px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.service-portal-badge span {
+  color: var(--text-h);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.domain-motif {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  color: var(--portal-accent);
+  pointer-events: none;
+  filter:
+    drop-shadow(0 18px 28px rgba(0, 0, 0, 0.24))
+    drop-shadow(0 0 22px var(--portal-glow));
+  mix-blend-mode: screen;
+}
+
+.domain-motif-card {
+  right: 18px;
+  bottom: 18px;
+  width: min(72%, 260px);
+  opacity: 0.52;
+}
+
+.domain-motif-detail {
+  right: 26px;
+  bottom: 104px;
+  width: min(70%, 410px);
+  opacity: 0.46;
+}
+
+.domain-motif svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.motif-panel {
+  fill: color-mix(in srgb, var(--portal-accent) 10%, transparent);
+  stroke: currentColor;
+  stroke-width: 2.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.motif-panel-secondary {
+  opacity: 0.68;
+}
+
+.motif-line,
+.motif-line-soft {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.motif-line {
+  stroke-width: 2;
+  opacity: 0.88;
+}
+
+.motif-line-soft {
+  stroke-width: 1.4;
+  opacity: 0.48;
+}
+
+.domain-motif-credit {
+  transform: rotate(-4deg);
+}
+
+.domain-motif-home {
+  transform: rotate(2deg);
+}
+
+.domain-motif-protection {
+  transform: rotate(-1deg);
 }
 
 .service-portal-copy {
@@ -1925,7 +2018,7 @@
 }
 
 .detail-content-section {
-  --section-photo: url('./assets/generated/financial-guidance-v2.webp');
+  --section-photo: url('./assets/generated/service-credit-threshold-v2.webp');
   --section-photo-opacity: 0.15;
   --section-photo-position: 70% center;
   --section-band:
@@ -1938,7 +2031,7 @@
 }
 
 [data-route='realEstate'] .detail-content-section {
-  --section-photo: url('./assets/generated/home-planning-v2.webp');
+  --section-photo: url('./assets/generated/service-real-estate-threshold-v2.webp');
   --section-photo-opacity: 0.16;
   --section-photo-position: 58% center;
   --section-band:
@@ -1947,7 +2040,7 @@
 }
 
 [data-route='seguros'] .detail-content-section {
-  --section-photo: url('./assets/generated/family-protection-conversation-v2.webp');
+  --section-photo: url('./assets/generated/service-insurance-threshold-v2.webp');
   --section-photo-opacity: 0.15;
   --section-photo-position: 58% center;
   --section-band:
@@ -2205,16 +2298,16 @@
 }
 
 .agenda-section {
-  --section-photo: url('./assets/generated/advisor-conversation-v2.webp');
-  --section-photo-opacity: 0.13;
-  --section-photo-position: 34% center;
+  --section-photo: url('./assets/generated/agenda-invitation-threshold-v1.webp');
+  --section-photo-opacity: 0.18;
+  --section-photo-position: center;
   --section-band:
-    linear-gradient(180deg, rgba(10, 13, 19, 0.38), rgba(24, 20, 24, 0.7)),
+    linear-gradient(180deg, rgba(10, 13, 19, 0.42), rgba(24, 20, 24, 0.74)),
     linear-gradient(112deg, rgba(244, 229, 188, 0.068), transparent 42%),
-    linear-gradient(292deg, rgba(181, 78, 55, 0.065), transparent 46%);
+    linear-gradient(292deg, rgba(181, 128, 84, 0.072), transparent 46%);
   --section-veil:
     radial-gradient(ellipse at 18% 18%, rgba(255, 255, 255, 0.052), transparent 34%),
-    radial-gradient(ellipse at 88% 82%, rgba(244, 229, 188, 0.065), transparent 42%);
+    radial-gradient(ellipse at 88% 82%, rgba(244, 229, 188, 0.078), transparent 42%);
   display: grid;
   grid-template-columns: minmax(0, 0.92fr) minmax(360px, 1.08fr);
   gap: 42px;
@@ -3283,7 +3376,7 @@ summary:focus-visible {
     linear-gradient(90deg, rgba(8, 11, 17, 0.88), rgba(8, 11, 17, 0.4) 48%, rgba(8, 11, 17, 0.8)),
     radial-gradient(ellipse at 16% 18%, rgba(244, 229, 188, 0.12), transparent 36%),
     radial-gradient(ellipse at 84% 24%, rgba(23, 111, 102, 0.11), transparent 40%),
-    url('./assets/generated/financial-guidance-v2.webp');
+    url('./assets/generated/service-credit-threshold-v2.webp');
   background-position: center, center, center, 66% center;
   background-repeat: no-repeat;
   background-size: auto, auto, auto, cover;
@@ -3296,7 +3389,7 @@ summary:focus-visible {
     linear-gradient(90deg, rgba(8, 11, 17, 0.88), rgba(12, 12, 14, 0.42) 48%, rgba(20, 16, 13, 0.84)),
     radial-gradient(ellipse at 16% 18%, rgba(244, 229, 188, 0.13), transparent 36%),
     radial-gradient(ellipse at 84% 24%, rgba(181, 78, 55, 0.11), transparent 40%),
-    url('./assets/generated/home-planning-v2.webp');
+    url('./assets/generated/service-real-estate-threshold-v2.webp');
 }
 
 [data-route='seguros'] .detail-hero::before {
@@ -3304,7 +3397,7 @@ summary:focus-visible {
     linear-gradient(90deg, rgba(8, 11, 17, 0.88), rgba(8, 18, 17, 0.42) 48%, rgba(8, 28, 25, 0.84)),
     radial-gradient(ellipse at 16% 18%, rgba(244, 229, 188, 0.12), transparent 36%),
     radial-gradient(ellipse at 84% 24%, rgba(20, 184, 166, 0.11), transparent 40%),
-    url('./assets/generated/family-protection-conversation-v2.webp');
+    url('./assets/generated/service-insurance-threshold-v2.webp');
 }
 
 [data-route='contigoPlus'] .detail-hero::before {

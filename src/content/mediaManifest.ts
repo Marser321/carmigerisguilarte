@@ -34,6 +34,34 @@ const familyProtectionConversation = new URL(
   '../assets/generated/family-protection-conversation-v2.webp',
   import.meta.url,
 ).href;
+const serviceFinancialThreshold = new URL(
+  '../assets/generated/service-financial-threshold-v1.webp',
+  import.meta.url,
+).href;
+const serviceRealEstateThreshold = new URL(
+  '../assets/generated/service-real-estate-threshold-v1.webp',
+  import.meta.url,
+).href;
+const serviceProtectionThreshold = new URL(
+  '../assets/generated/service-protection-threshold-v1.webp',
+  import.meta.url,
+).href;
+const serviceCreditThresholdV2 = new URL(
+  '../assets/generated/service-credit-threshold-v2.webp',
+  import.meta.url,
+).href;
+const serviceRealEstateThresholdV2 = new URL(
+  '../assets/generated/service-real-estate-threshold-v2.webp',
+  import.meta.url,
+).href;
+const serviceInsuranceThresholdV2 = new URL(
+  '../assets/generated/service-insurance-threshold-v2.webp',
+  import.meta.url,
+).href;
+const agendaInvitationThreshold = new URL(
+  '../assets/generated/agenda-invitation-threshold-v1.webp',
+  import.meta.url,
+).href;
 
 export type MediaService =
   | 'home'
@@ -49,7 +77,8 @@ export type MediaUsage =
   | 'service-card'
   | 'contigo'
   | 'about'
-  | 'possibility';
+  | 'possibility'
+  | 'agenda';
 export type VisualRouteId = 'home' | 'finanzas' | 'realEstate' | 'seguros' | 'contigoPlus';
 
 export interface MediaManifestItem {
@@ -207,6 +236,104 @@ export const mediaManifest: Record<string, MediaManifestItem> = {
     src: familyProtectionConversation,
     status: 'generated',
   },
+  'service-financial-threshold-v1': {
+    id: 'service-financial-threshold-v1',
+    service: 'financial-clarity',
+    kind: 'image',
+    usage: 'service-card',
+    aspect: '16:9',
+    alt: 'Refined dark architectural threshold with warm light representing financial clarity.',
+    prompt:
+      'A refined monumental threshold suggesting a cathedral-scale gate, mostly seen through abstract architectural fragments: black stone, dark glass, aged champagne metal, subtle engraved planning lines, blank document-like reliefs, warm controlled light entering through a narrow opening, premium editorial cinematic background, calm financial clarity mood, deep navy shadows, elegant negative space.',
+    negativePrompt:
+      'No text, no logos, no numbers, no readable documents, no financial charts, no certificates, no watermarks.',
+    src: serviceFinancialThreshold,
+    status: 'generated',
+  },
+  'service-real-estate-threshold-v1': {
+    id: 'service-real-estate-threshold-v1',
+    service: 'real-estate-decision',
+    kind: 'image',
+    usage: 'service-card',
+    aspect: '16:9',
+    alt: 'Warm architectural gateway opening toward a Central Florida home and palm shadows.',
+    prompt:
+      'A sober architectural gateway inspired by a grand cathedral entrance, softened into a premium real estate editorial scene, warm limestone, aged bronze, dark glass reflections, subtle Central Florida palm shadows and home-like geometry beyond the threshold, golden evening light, grounded hopeful mood, cinematic realism, negative space for website UI.',
+    negativePrompt:
+      'No sold signs, no logos, no text, no numbers, no mortgage graphics, no readable documents, no watermarks.',
+    src: serviceRealEstateThreshold,
+    status: 'generated',
+  },
+  'service-protection-threshold-v1': {
+    id: 'service-protection-threshold-v1',
+    service: 'family-protection',
+    kind: 'image',
+    usage: 'service-card',
+    aspect: '16:9',
+    alt: 'Protective bronze and teal architectural threshold with calm family-home reliefs.',
+    prompt:
+      'A quiet protective architectural threshold, massive bronze and dark teal glass details, abstract family-home reliefs carved into stone, soft champagne light behind the doorway, calm continuity and protection mood, premium cinematic editorial background, refined shadows.',
+    negativePrompt:
+      'No fear imagery, no disasters, no medical emergency, no policy papers, no logos, no text, no numbers, no readable documents, no watermarks.',
+    src: serviceProtectionThreshold,
+    status: 'generated',
+  },
+  'agenda-invitation-threshold-v1': {
+    id: 'agenda-invitation-threshold-v1',
+    service: 'home',
+    kind: 'image',
+    usage: 'agenda',
+    aspect: '16:9',
+    alt: 'Warm monumental doorway opening into a calm private consultation room.',
+    prompt:
+      'A warm monumental doorway opening into a calm private consultation atmosphere, cathedral-scale architecture reduced to elegant stone, dark glass floor, champagne light spilling softly toward the viewer, serene and human, premium editorial cinematic realism, clear negative space for a booking panel.',
+    negativePrompt:
+      'No text, no logos, no numbers, no readable documents, no certificates, no signage, no watermarks.',
+    src: agendaInvitationThreshold,
+    status: 'generated',
+  },
+  'service-credit-threshold-v2': {
+    id: 'service-credit-threshold-v2',
+    service: 'financial-clarity',
+    kind: 'image',
+    usage: 'service-card',
+    aspect: '16:9',
+    alt: 'Credit readiness threshold with blank folders, a matte card, and warm financial order lighting.',
+    prompt:
+      'A premium editorial monumental threshold for credit readiness and financial order, dark glass and black stone, aged champagne metal, abstract credit dossier shapes, blank matte credit-card silhouettes with no numbers, clean folder forms, subtle planning lines, warm controlled light through a narrow portal, cinematic realism, elegant negative space.',
+    negativePrompt:
+      'No text, no logos, no numbers, no readable documents, no financial charts, no bank marks, no certificates, no watermarks.',
+    src: serviceCreditThresholdV2,
+    status: 'generated',
+  },
+  'service-real-estate-threshold-v2': {
+    id: 'service-real-estate-threshold-v2',
+    service: 'real-estate-decision',
+    kind: 'image',
+    usage: 'service-card',
+    aspect: '16:9',
+    alt: 'Central Florida real estate threshold with a home, palm shadows, floor plan lines, and keys.',
+    prompt:
+      'A premium editorial architectural gateway clearly connected to Central Florida real estate, warm limestone and aged bronze, open portal toward a refined Florida home, subtle palm shadows, house keys and abstract floor plan lines integrated into the stone and glass, golden evening light, cinematic realism.',
+    negativePrompt:
+      'No sold sign, no real estate logos, no text, no numbers, no mortgage graphics, no readable documents, no watermarks.',
+    src: serviceRealEstateThresholdV2,
+    status: 'generated',
+  },
+  'service-insurance-threshold-v2': {
+    id: 'service-insurance-threshold-v2',
+    service: 'family-protection',
+    kind: 'image',
+    usage: 'service-card',
+    aspect: '16:9',
+    alt: 'Insurance protection threshold with teal glass, bronze vault architecture, home and family reliefs.',
+    prompt:
+      'A premium editorial protective threshold for insurance and family continuity, deep teal glass, dark bronze vault-like architecture, soft protective glass canopy, blank insurance folder shape, subtle home and family reliefs, calm warm light behind the doorway, cinematic realism.',
+    negativePrompt:
+      'No disaster imagery, no medical emergency, no policy text, no logos, no text, no numbers, no readable documents, no watermarks.',
+    src: serviceInsuranceThresholdV2,
+    status: 'generated',
+  },
   'financial-clarity-placeholder': {
     id: 'financial-clarity-placeholder',
     service: 'financial-clarity',
@@ -247,10 +374,16 @@ export const mediaManifest: Record<string, MediaManifestItem> = {
 
 export const routeVisualMediaIds: Record<VisualRouteId, string> = {
   home: 'home-decision-map-v1',
-  finanzas: 'financial-clarity-v1',
-  realEstate: 'real-estate-decision-v1',
-  seguros: 'family-protection-v1',
+  finanzas: 'service-credit-threshold-v2',
+  realEstate: 'service-real-estate-threshold-v2',
+  seguros: 'service-insurance-threshold-v2',
   contigoPlus: 'contigo-plus-platform-v1',
+};
+
+export const serviceCardMediaIds: Partial<Record<VisualRouteId, string>> = {
+  finanzas: 'service-credit-threshold-v2',
+  realEstate: 'service-real-estate-threshold-v2',
+  seguros: 'service-insurance-threshold-v2',
 };
 
 export function getMediaAsset(mediaId: string): MediaManifestItem | undefined {
@@ -259,4 +392,8 @@ export function getMediaAsset(mediaId: string): MediaManifestItem | undefined {
 
 export function getRouteVisualMedia(routeId: VisualRouteId): MediaManifestItem | undefined {
   return getMediaAsset(routeVisualMediaIds[routeId]);
+}
+
+export function getServiceCardMedia(routeId: VisualRouteId): MediaManifestItem | undefined {
+  return getMediaAsset(serviceCardMediaIds[routeId] ?? routeVisualMediaIds[routeId]);
 }

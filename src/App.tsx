@@ -43,6 +43,7 @@ import { defaultLocale, homeContent, type HomeContent, type Locale } from './con
 import {
   getMediaAsset,
   getRouteVisualMedia,
+  getServiceCardMedia,
   type MediaManifestItem,
   type VisualRouteId,
 } from './content/mediaManifest';
@@ -78,6 +79,23 @@ const routeIcons: Record<RouteId, LucideIcon> = {
 };
 
 const serviceRouteIds: RouteId[] = ['finanzas', 'realEstate', 'seguros'];
+
+const servicePortalBadges: Record<Locale, Record<RouteId, string>> = {
+  es: {
+    home: '',
+    finanzas: 'Crédito',
+    realEstate: 'Vivienda',
+    seguros: 'Protección',
+    contigoPlus: '',
+  },
+  en: {
+    home: '',
+    finanzas: 'Credit',
+    realEstate: 'Home',
+    seguros: 'Protection',
+    contigoPlus: '',
+  },
+};
 
 const routeTransitionTiming = {
   closeMs: 460,
@@ -907,7 +925,7 @@ function HomePage({ content, page, locale, revealReady, onInternalLink }: HomePa
             const Icon = serviceIcons[path.icon];
             const serviceRouteId = serviceRouteIds[index];
             const route = siteRoutes.find((item) => item.id === serviceRouteId);
-            const media = getRouteVisualMedia(serviceRouteId as VisualRouteId);
+            const media = getServiceCardMedia(serviceRouteId as VisualRouteId);
 
             if (!route) {
               return null;
@@ -930,14 +948,16 @@ function HomePage({ content, page, locale, revealReady, onInternalLink }: HomePa
                     loading="lazy"
                   />
                   <span className="service-portal-shade" aria-hidden="true" />
+                  <DomainMotif routeId={serviceRouteId} variant="card" />
                   <span className="service-portal-doors" aria-hidden="true">
                     <span />
                     <span />
                     <span />
                   </span>
                   <BrandSymbol variant="portal" className="service-portal-symbol" />
-                  <span className="icon-badge service-portal-icon">
+                  <span className="service-portal-icon service-portal-badge">
                     <Icon size={22} aria-hidden="true" />
+                    <span>{servicePortalBadges[locale][serviceRouteId]}</span>
                   </span>
                 </div>
 
@@ -1272,6 +1292,7 @@ function DetailVisual({ page, routeId }: { page: PageContent; routeId: RouteId }
     >
       <VisualMediaImage media={media} className="detail-visual-image" loading="eager" />
       <span className="detail-visual-frame" aria-hidden="true" />
+      <DomainMotif routeId={routeId} variant="detail" />
       <span className="detail-portal-doors" aria-hidden="true">
         <span />
         <span />
@@ -1288,6 +1309,65 @@ function DetailVisual({ page, routeId }: { page: PageContent; routeId: RouteId }
       <p>{page.visual.body}</p>
     </motion.div>
   );
+}
+
+function DomainMotif({
+  routeId,
+  variant,
+}: {
+  routeId: RouteId;
+  variant: 'card' | 'detail';
+}) {
+  if (routeId === 'finanzas') {
+    return (
+      <span
+        className={`domain-motif domain-motif-credit domain-motif-${variant}`}
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 240 160" focusable="false">
+          <path className="motif-line-soft" d="M32 122h128c15 0 25-8 25-23V52c0-15-10-23-25-23H72L54 45H32c-14 0-22 8-22 22v33c0 14 8 22 22 22Z" />
+          <rect className="motif-panel" x="56" y="49" width="132" height="76" rx="10" />
+          <rect className="motif-panel motif-panel-secondary" x="84" y="70" width="132" height="76" rx="10" />
+          <path className="motif-line" d="M78 89h54M78 105h86M104 48V32M126 48V22M148 48V36" />
+          <path className="motif-line-soft" d="M176 42c19 13 31 32 33 57" />
+        </svg>
+      </span>
+    );
+  }
+
+  if (routeId === 'realEstate') {
+    return (
+      <span
+        className={`domain-motif domain-motif-home domain-motif-${variant}`}
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 240 160" focusable="false">
+          <path className="motif-line-soft" d="M28 122V76l52-42 52 42v46H28Z" />
+          <path className="motif-panel" d="M54 122V86h52v36M28 76h104M132 122h58V56h-38v34h38" />
+          <path className="motif-line" d="M162 120c0-15 12-27 27-27s27 12 27 27-12 27-27 27-27-12-27-27Z" />
+          <path className="motif-line" d="M207 138l18 18M197 120h8M80 34V18M95 46l22-18" />
+        </svg>
+      </span>
+    );
+  }
+
+  if (routeId === 'seguros') {
+    return (
+      <span
+        className={`domain-motif domain-motif-protection domain-motif-${variant}`}
+        aria-hidden="true"
+      >
+        <svg viewBox="0 0 240 160" focusable="false">
+          <path className="motif-panel" d="M120 18l76 24v45c0 45-30 75-76 91-46-16-76-46-76-91V42l76-24Z" />
+          <path className="motif-line" d="M82 96V72l38-30 38 30v24M96 96h48v42H96z" />
+          <path className="motif-line-soft" d="M60 52c21 16 42 24 60 24s39-8 60-24M72 134c30 9 66 9 96 0" />
+          <path className="motif-line" d="M43 116h34M163 116h34" />
+        </svg>
+      </span>
+    );
+  }
+
+  return null;
 }
 
 function VisualMediaImage({
