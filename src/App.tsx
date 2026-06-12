@@ -36,6 +36,8 @@ import CursorGlow from './components/CursorGlow';
 import SplitText from './components/SplitText';
 import Preloader from './components/Preloader';
 import RouteTransition, { type RouteTransitionPhase } from './components/RouteTransition';
+import PathDiagram from './components/diagrams/PathDiagram';
+import SynergyDiagram from './components/diagrams/SynergyDiagram';
 import ServiceStoryRail from './components/ServiceStoryRail';
 import SmoothScroll from './components/SmoothScroll';
 import { siteConfig } from './config/siteConfig';
@@ -929,6 +931,8 @@ function HomePage({ content, page, locale, revealReady, onInternalLink }: HomePa
           titleId="services-title"
         />
 
+        <SynergyDiagram content={content.synergy} />
+
         <div className="service-grid route-grid">
           {content.services.paths.map((path, index) => {
             const Icon = serviceIcons[path.icon];
@@ -1243,6 +1247,10 @@ function DetailPage({ content, page, routeId, locale, onInternalLink }: DetailPa
           body={processBody}
           titleId={`${routeId}-process-title`}
         />
+
+        {page.pathDiagram ? (
+          <PathDiagram routeId={routeId} content={page.pathDiagram} />
+        ) : null}
 
         <div className="detail-section-grid">
           {page.sections.map((section) => (

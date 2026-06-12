@@ -16,6 +16,14 @@ export interface PageSection {
   items: string[];
 }
 
+export interface PathDiagramContent {
+  steps: Array<{
+    label: string;
+    caption: string;
+  }>;
+  note: string;
+}
+
 export interface PageContent {
   seoTitle: string;
   eyebrow: string;
@@ -33,6 +41,7 @@ export interface PageContent {
     title: string;
     body: string;
   };
+  pathDiagram?: PathDiagramContent;
   sections: PageSection[];
   disclaimer?: string;
 }
@@ -138,6 +147,14 @@ export const pageContent: Record<Locale, Record<RouteId, PageContent>> = {
       eyebrow: 'Orden financiero',
       title: 'Antes de comprar o proteger, conviene ordenar la etapa actual.',
       body: 'Una evaluación de claridad ayuda a bajar el ruido financiero, revisar documentos y separar lo urgente de lo importante antes de decisiones grandes.',
+      pathDiagram: {
+        steps: [
+          { label: 'Etapa actual', caption: 'Dónde estás hoy' },
+          { label: 'Orden', caption: 'Prioridades y documentos claros' },
+          { label: 'Preparación', caption: 'Lista para decidir sin prisa' },
+        ],
+        note: 'Ordenar primero hace más simple todo lo que sigue.',
+      },
       primaryCta: 'Agendar evaluación de claridad',
       secondaryCta: 'Ver proceso',
       secondaryHref: '#proceso',
@@ -191,6 +208,14 @@ export const pageContent: Record<Locale, Record<RouteId, PageContent>> = {
       eyebrow: 'Compra en Florida',
       title: 'Comprar vivienda en Florida requiere preparación, no impulso.',
       body: 'Acompañamiento para familias que quieren mirar zonas, documentos, tiempos y números con criterio antes de avanzar en el mercado de Florida Central.',
+      pathDiagram: {
+        steps: [
+          { label: 'Preparación', caption: 'Números y etapa familiar' },
+          { label: 'Búsqueda', caption: 'Zonas y opciones con criterio' },
+          { label: 'Compra acompañada', caption: 'Decisión entendida, no empujada' },
+        ],
+        note: 'Lo que ordenaste en finanzas trabaja a tu favor aquí.',
+      },
       primaryCta: 'Preparar mi compra',
       secondaryCta: 'Ver credenciales',
       secondaryHref: '#credenciales',
@@ -244,6 +269,14 @@ export const pageContent: Record<Locale, Record<RouteId, PageContent>> = {
       eyebrow: 'Protección familiar',
       title: 'Lo que tu familia construye merece una revisión serena.',
       body: 'La ruta de seguros ayuda a conversar sobre vida, salud, hogar y continuidad patrimonial sin miedo ni presión, según licencia, elegibilidad y disponibilidad aplicable.',
+      pathDiagram: {
+        steps: [
+          { label: 'Lo construido', caption: 'Ingresos, casa, familia' },
+          { label: 'Revisión', caption: 'Qué cubre y qué falta' },
+          { label: 'Protección ajustada', caption: 'Cobertura según tu etapa real' },
+        ],
+        note: 'Proteger cierra el círculo de lo que ordenaste y compraste.',
+      },
       primaryCta: 'Revisar mi protección',
       secondaryCta: 'Ver alcance',
       secondaryHref: '#proceso',
@@ -383,6 +416,14 @@ export const pageContent: Record<Locale, Record<RouteId, PageContent>> = {
       eyebrow: 'Financial order',
       title: 'Before buying or protecting, organize the stage you are in.',
       body: 'A clarity evaluation helps lower financial noise, review documents, and separate what is urgent from what matters before larger decisions.',
+      pathDiagram: {
+        steps: [
+          { label: 'Current stage', caption: 'Where you are today' },
+          { label: 'Order', caption: 'Clear priorities and documents' },
+          { label: 'Readiness', caption: 'Ready to decide without rush' },
+        ],
+        note: 'Organizing first makes everything that follows simpler.',
+      },
       primaryCta: 'Schedule Clarity Evaluation',
       secondaryCta: 'View Process',
       secondaryHref: '#proceso',
@@ -436,6 +477,14 @@ export const pageContent: Record<Locale, Record<RouteId, PageContent>> = {
       eyebrow: 'Buying in Florida',
       title: 'Buying a home in Florida takes preparation, not impulse.',
       body: 'Guidance for families who want to look at areas, documents, timing, and numbers with judgment before moving through the Central Florida market.',
+      pathDiagram: {
+        steps: [
+          { label: 'Preparation', caption: 'Numbers and family stage' },
+          { label: 'Search', caption: 'Areas and options with judgment' },
+          { label: 'Guided purchase', caption: 'A decision you understand' },
+        ],
+        note: 'What you organized in finances works in your favor here.',
+      },
       primaryCta: 'Prepare My Purchase',
       secondaryCta: 'View Credentials',
       secondaryHref: '#credenciales',
@@ -489,6 +538,14 @@ export const pageContent: Record<Locale, Record<RouteId, PageContent>> = {
       eyebrow: 'Family protection',
       title: 'What your family is building deserves a calm review.',
       body: 'The insurance path helps families discuss life, health, home, and continuity without fear or pressure, according to applicable license, eligibility, and availability.',
+      pathDiagram: {
+        steps: [
+          { label: 'What you built', caption: 'Income, home, family' },
+          { label: 'Review', caption: 'What is covered and what is missing' },
+          { label: 'Adjusted protection', caption: 'Coverage that fits your real stage' },
+        ],
+        note: 'Protection closes the circle around what you organized and bought.',
+      },
       primaryCta: 'Review Protection',
       secondaryCta: 'View Scope',
       secondaryHref: '#proceso',

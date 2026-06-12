@@ -108,6 +108,16 @@ export interface HomeContent {
     body: string;
     paths: ServicePath[];
   };
+  synergy: {
+    center: string;
+    ariaLabel: string;
+    nodes: Array<{
+      verb: string;
+      note: string;
+    }>;
+    links: string[];
+    caption: string;
+  };
   storyRail: {
     eyebrow: string;
     title: string;
@@ -211,7 +221,7 @@ export const homeContent: Record<Locale, HomeContent> = {
     about: {
       eyebrow: 'Sobre Carmigeli',
       title: 'Una guía para familias que quieren avanzar con más claridad.',
-      body: 'Carmigeli conecta educación financiera, real estate y seguros porque en la vida de una familia esas decisiones se afectan entre sí. Comprar vivienda, organizar documentos o revisar protección no son conversaciones aisladas: forman parte del mismo camino.',
+      body: 'Carmigeli conecta educación financiera, real estate y seguros porque en la vida de una familia esas decisiones se afectan entre sí. Comprar vivienda, organizar documentos o revisar protección no son conversaciones aisladas: forman parte del mismo camino. Verlas juntas te da más control sobre el conjunto, y evita pagar por respuestas sueltas que no se hablan entre sí.',
       quote: 'Mi trabajo no es empujarte a comprar ni a elegir rápido; es ayudarte a ver qué paso tiene sentido para tu etapa.',
       mediaId: 'advisor-conversation-v2',
       imageLabel: 'Conversación de guía humana',
@@ -236,7 +246,7 @@ export const homeContent: Record<Locale, HomeContent> = {
     services: {
       eyebrow: 'Tres puertas, una misma ruta',
       title: 'Empieza por la decisión que más pesa hoy.',
-      body: 'No tienes que resolverlo todo en una llamada. La evaluación ayuda a identificar si primero conviene ordenar tus finanzas, preparar una compra o revisar protección familiar.',
+      body: 'No tienes que resolverlo todo en una llamada. La evaluación ayuda a identificar si primero conviene ordenar tus finanzas, preparar una compra o revisar protección familiar. Como las tres puertas se trabajan en un mismo sitio, cada paso aprovecha lo que ya ordenaste: más control y menos costos duplicados.',
       paths: [
         {
           icon: 'finances',
@@ -257,6 +267,23 @@ export const homeContent: Record<Locale, HomeContent> = {
           cta: 'Revisar mi protección',
         },
       ],
+    },
+    synergy: {
+      center: 'Una misma asesora',
+      ariaLabel:
+        'Diagrama de sinergia: orden financiero, compra de vivienda y protección familiar conectados por una misma asesora.',
+      nodes: [
+        { verb: 'Ordenar', note: 'Entender tu etapa financiera.' },
+        { verb: 'Comprar', note: 'Preparar vivienda con contexto local.' },
+        { verb: 'Proteger', note: 'Cuidar lo que estás construyendo.' },
+      ],
+      links: [
+        'Tu etapa financiera define qué compra tiene sentido.',
+        'Tu compra cambia qué conviene proteger.',
+        'Lo protegido sostiene lo que ya ordenaste.',
+      ],
+      caption:
+        'Tres necesidades que se afectan entre sí, atendidas en un mismo sitio: una sola conversación que conoce tu cuadro completo, menos trámites repetidos y costos más razonables.',
     },
     storyRail: {
       eyebrow: 'Recorrido guiado',
@@ -333,7 +360,7 @@ export const homeContent: Record<Locale, HomeContent> = {
         },
         {
           icon: 'community',
-          mediaId: 'advisor-conversation-v2',
+          mediaId: 'contigo-plus-corridor-v1',
           kicker: 'Necesito seguimiento',
           title: 'Avanzar con comunidad y seguimiento.',
           body: 'Contigo Plus será la extensión educativa para familias que necesitan recursos, hábitos y acompañamiento por etapas.',
@@ -488,7 +515,7 @@ export const homeContent: Record<Locale, HomeContent> = {
     about: {
       eyebrow: 'About Carmigeli',
       title: 'Guidance for families who want to move forward with more clarity.',
-      body: 'Carmigeli connects financial education, real estate, and insurance because family decisions affect each other. Buying a home, organizing documents, or reviewing protection are not separate conversations; they are part of the same path.',
+      body: 'Carmigeli connects financial education, real estate, and insurance because family decisions affect each other. Buying a home, organizing documents, or reviewing protection are not separate conversations; they are part of the same path. Seeing them together gives you more control over the whole, and avoids paying for scattered answers that never talk to each other.',
       quote: 'My work is not to push you to buy or choose quickly; it is to help you see which step makes sense for your stage.',
       mediaId: 'advisor-conversation-v2',
       imageLabel: 'Human guidance conversation',
@@ -513,7 +540,7 @@ export const homeContent: Record<Locale, HomeContent> = {
     services: {
       eyebrow: 'Three doors, one connected path',
       title: 'Start with the decision that feels heaviest today.',
-      body: 'You do not have to solve everything in one call. The evaluation helps identify whether your first step is organizing finances, preparing for a home purchase, or reviewing family protection.',
+      body: 'You do not have to solve everything in one call. The evaluation helps identify whether your first step is organizing finances, preparing for a home purchase, or reviewing family protection. Because the three doors are worked in one place, each step builds on what you already organized: more control and fewer duplicated costs.',
       paths: [
         {
           icon: 'finances',
@@ -534,6 +561,23 @@ export const homeContent: Record<Locale, HomeContent> = {
           cta: 'Review Protection',
         },
       ],
+    },
+    synergy: {
+      center: 'One advisor',
+      ariaLabel:
+        'Synergy diagram: financial order, home buying, and family protection connected through one advisor.',
+      nodes: [
+        { verb: 'Organize', note: 'Understand your financial stage.' },
+        { verb: 'Buy', note: 'Prepare a home decision with local context.' },
+        { verb: 'Protect', note: 'Care for what you are building.' },
+      ],
+      links: [
+        'Your financial stage defines which purchase makes sense.',
+        'Your purchase changes what needs protection.',
+        'What is protected sustains what you already organized.',
+      ],
+      caption:
+        'Three needs that affect each other, looked after in one place: one conversation that knows your full picture, fewer repeated steps, and more reasonable costs.',
     },
     storyRail: {
       eyebrow: 'Guided Path',
@@ -610,7 +654,7 @@ export const homeContent: Record<Locale, HomeContent> = {
         },
         {
           icon: 'community',
-          mediaId: 'advisor-conversation-v2',
+          mediaId: 'contigo-plus-corridor-v1',
           kicker: 'I need follow-through',
           title: 'Move forward with community and follow-through.',
           body: 'Contigo Plus will be the educational extension for families that need resources, habits, and guidance by stage.',
