@@ -62,6 +62,26 @@ const agendaInvitationThreshold = new URL(
   '../assets/generated/agenda-invitation-threshold-v1.webp',
   import.meta.url,
 ).href;
+const aboutAtmospherePen = new URL(
+  '../assets/generated/about-atmosphere-pen-v1.webp',
+  import.meta.url,
+).href;
+const doorFinanzasGlass = new URL(
+  '../assets/generated/door-finanzas-glass-v1.webp',
+  import.meta.url,
+).href;
+const doorRealEstateFacade = new URL(
+  '../assets/generated/door-real-estate-facade-v1.webp',
+  import.meta.url,
+).href;
+const doorSegurosFamily = new URL(
+  '../assets/generated/door-seguros-family-v1.webp',
+  import.meta.url,
+).href;
+const contigoPlusCorridor = new URL(
+  '../assets/generated/contigo-plus-corridor-v1.webp',
+  import.meta.url,
+).href;
 
 export type MediaService =
   | 'home'
@@ -78,7 +98,8 @@ export type MediaUsage =
   | 'contigo'
   | 'about'
   | 'possibility'
-  | 'agenda';
+  | 'agenda'
+  | 'section-atmosphere';
 export type VisualRouteId = 'home' | 'finanzas' | 'realEstate' | 'seguros' | 'contigoPlus';
 
 export interface MediaManifestItem {
@@ -86,7 +107,7 @@ export interface MediaManifestItem {
   service: MediaService;
   kind: MediaKind;
   usage: MediaUsage;
-  aspect: '16:9' | '4:5' | '9:16';
+  aspect: '16:9' | '4:5' | '9:16' | '1:1' | '3:2';
   alt: string;
   prompt: string;
   negativePrompt: string;
@@ -169,8 +190,8 @@ export const mediaManifest: Record<string, MediaManifestItem> = {
     service: 'contigo-plus',
     kind: 'image',
     usage: 'contigo',
-    aspect: '16:9',
-    alt: 'Warm and professional Hispanic female financial advisor with a client.',
+    aspect: '1:1',
+    alt: 'Retrato profesional de Carmigeli Guilarte en su oficina de Orlando, con el skyline y palmeras al fondo.',
     prompt:
       'A professional and warm Hispanic female financial advisor with long dark hair, smiling gently, talking to a client in a modern, dark luxury office in Orlando, Florida, with soft warm golden and deep teal lighting accents, a large green plant in the background, elegant luxury minimalist aesthetic, high-end photography, soft focus, authentic emotion, 8k, negative space for layout balance, no readable text.',
     negativePrompt:
@@ -185,8 +206,8 @@ export const mediaManifest: Record<string, MediaManifestItem> = {
     service: 'home',
     kind: 'image',
     usage: 'about',
-    aspect: '16:9',
-    alt: 'Professional Hispanic advisor calmly speaking with a client in a warm Central Florida office.',
+    aspect: '1:1',
+    alt: 'Carmigeli Guilarte conversando con serenidad con una pareja en su oficina de Central Florida.',
     prompt:
       'Professional Hispanic female advisor calmly explaining a financial and home-planning path to a client across a dark glass desk in a refined modern office in Orlando, Florida, warm natural light, subtle architectural lines, plant in the background, premium editorial photography, negative space for website typography.',
     negativePrompt:
@@ -332,6 +353,71 @@ export const mediaManifest: Record<string, MediaManifestItem> = {
     negativePrompt:
       'No disaster imagery, no medical emergency, no policy text, no logos, no text, no numbers, no readable documents, no watermarks.',
     src: serviceInsuranceThresholdV2,
+    status: 'generated',
+  },
+  'about-atmosphere-pen-v1': {
+    id: 'about-atmosphere-pen-v1',
+    service: 'home',
+    kind: 'image',
+    usage: 'section-atmosphere',
+    aspect: '16:9',
+    alt: 'Pluma dorada sobre una carpeta negra en un escritorio oscuro con luz cálida.',
+    prompt:
+      'Gold fountain pen resting on a black leather folder over a dark glass desk, warm light grazing from the right, dark luxury editorial atmosphere, generous negative space.',
+    negativePrompt: noComplianceVisuals,
+    src: aboutAtmospherePen,
+    status: 'generated',
+  },
+  'door-finanzas-glass-v1': {
+    id: 'door-finanzas-glass-v1',
+    service: 'financial-clarity',
+    kind: 'image',
+    usage: 'section-atmosphere',
+    aspect: '3:2',
+    alt: 'Cubos de cristal con luz cálida interior sobre una superficie de cuero oscuro.',
+    prompt:
+      'Glass cubes catching warm golden light on dark leather, abstract representation of financial order and clarity, dark luxury editorial atmosphere.',
+    negativePrompt: noComplianceVisuals,
+    src: doorFinanzasGlass,
+    status: 'generated',
+  },
+  'door-real-estate-facade-v1': {
+    id: 'door-real-estate-facade-v1',
+    service: 'real-estate-decision',
+    kind: 'image',
+    usage: 'section-atmosphere',
+    aspect: '16:9',
+    alt: 'Fachada arquitectónica con sombras de palmeras y luz cálida al atardecer en Florida.',
+    prompt:
+      'Modern architectural facade with palm shadows and a warm doorway light at dusk, Central Florida residential atmosphere, dark luxury editorial style.',
+    negativePrompt: noComplianceVisuals,
+    src: doorRealEstateFacade,
+    status: 'generated',
+  },
+  'door-seguros-family-v1': {
+    id: 'door-seguros-family-v1',
+    service: 'family-protection',
+    kind: 'image',
+    usage: 'section-atmosphere',
+    aspect: '16:9',
+    alt: 'Silueta cálida de una familia tras un vidrio esmerilado al anochecer, interior sereno.',
+    prompt:
+      'Warm family silhouette behind frosted glass at dusk, calm protective interior with soft lamp light, dark luxury editorial atmosphere.',
+    negativePrompt: noComplianceVisuals,
+    src: doorSegurosFamily,
+    status: 'generated',
+  },
+  'contigo-plus-corridor-v1': {
+    id: 'contigo-plus-corridor-v1',
+    service: 'contigo-plus',
+    kind: 'image',
+    usage: 'section-atmosphere',
+    aspect: '16:9',
+    alt: 'Corredor de cristal con reflejos teal y dorados que avanza hacia la oscuridad.',
+    prompt:
+      'Abstract glass corridor with teal and gold reflections receding into darkness, layered crystal steps, premium digital platform atmosphere.',
+    negativePrompt: noComplianceVisuals,
+    src: contigoPlusCorridor,
     status: 'generated',
   },
   'financial-clarity-placeholder': {

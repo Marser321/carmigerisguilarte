@@ -995,7 +995,7 @@ function AboutCarmigeliSection({ content }: { content: HomeContent['about'] }) {
       <div className="about-visual" aria-label={media?.alt ?? content.imageLabel}>
         <VisualMediaImage
           media={media}
-          className="about-visual-image parallax-img"
+          className="about-visual-image"
           loading="lazy"
         />
         <span className="about-visual-frame" aria-hidden="true" />
