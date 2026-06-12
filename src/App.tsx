@@ -369,6 +369,9 @@ function App() {
       }
 
       const isCompact = window.matchMedia('(max-width: 1040px)').matches;
+      const lowPower =
+        window.matchMedia('(pointer: coarse)').matches ||
+        (navigator.hardwareConcurrency ?? 8) <= 4;
 
       root.querySelectorAll<HTMLElement>('.gsap-reveal').forEach((element) => {
         gsap.fromTo(
@@ -496,24 +499,26 @@ function App() {
         }
       }
 
-      root.querySelectorAll<HTMLElement>('.parallax-img').forEach((image) => {
-        const drift = isCompact ? 3.5 : 7;
+      if (!lowPower) {
+        root.querySelectorAll<HTMLElement>('.parallax-img').forEach((image) => {
+          const drift = isCompact ? 3.5 : 5;
 
-        gsap.fromTo(
-          image,
-          { yPercent: -drift },
-          {
-            yPercent: drift,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: image.parentElement ?? image,
-              start: 'top bottom',
-              end: 'bottom top',
-              scrub: true,
+          gsap.fromTo(
+            image,
+            { yPercent: -drift },
+            {
+              yPercent: drift,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: image.parentElement ?? image,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: true,
+              },
             },
-          },
-        );
-      });
+          );
+        });
+      }
 
       const trustItems = root.querySelectorAll<HTMLElement>('.trust-item');
 
@@ -585,7 +590,7 @@ function App() {
       const contigoBand = root.querySelector<HTMLElement>('.contigo-band');
       const atmosphere = root.querySelector<HTMLElement>('.atmosphere-layer');
 
-      if (contigoBand && atmosphere) {
+      if (contigoBand && atmosphere && !lowPower) {
         const atmosphereTl = gsap.timeline({
           scrollTrigger: {
             trigger: contigoBand,
@@ -604,20 +609,22 @@ function App() {
       const footer = root.querySelector<HTMLElement>('.site-footer');
 
       if (footer) {
-        gsap.fromTo(
-          footer,
-          { yPercent: isCompact ? 10 : 22 },
-          {
-            yPercent: 0,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: footer,
-              start: 'top bottom',
-              end: 'bottom bottom',
-              scrub: 0.6,
+        if (!lowPower) {
+          gsap.fromTo(
+            footer,
+            { yPercent: isCompact ? 10 : 22 },
+            {
+              yPercent: 0,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: footer,
+                start: 'top bottom',
+                end: 'bottom bottom',
+                scrub: 0.6,
+              },
             },
-          },
-        );
+          );
+        }
 
         gsap.fromTo(
           Array.from(footer.children),
@@ -636,7 +643,7 @@ function App() {
       const mapNodes = root.querySelectorAll<HTMLElement>('.map-node');
 
       if (mapNodes.length > 0) {
-        gsap.to(mapNodes, {
+        const nodeFloat = gsap.to(mapNodes, {
           y: -8,
           duration: 2.4,
           ease: 'sine.inOut',
@@ -644,6 +651,23 @@ function App() {
           yoyo: true,
           stagger: 0.22,
         });
+
+        const decisionMap = root.querySelector<HTMLElement>('.decision-map');
+
+        if (decisionMap) {
+          ScrollTrigger.create({
+            trigger: decisionMap,
+            start: 'top bottom',
+            end: 'bottom top',
+            onToggle: (self) => {
+              if (self.isActive) {
+                nodeFloat.resume();
+              } else {
+                nodeFloat.pause();
+              }
+            },
+          });
+        }
       }
     },
     { dependencies: [locale, routeId, isLoading], scope: mainScope },
@@ -1106,7 +1130,7 @@ function PossibilitiesSection({
               <div className="possibility-media" aria-label={media?.alt ?? item.title}>
                 <VisualMediaImage
                   media={media}
-                  className="possibility-media-image parallax-img"
+                  className="possibility-media-image"
                   loading="lazy"
                 />
                 <span className="possibility-media-shade" aria-hidden="true" />

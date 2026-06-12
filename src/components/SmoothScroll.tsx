@@ -23,6 +23,14 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
         return;
       }
 
+      const lowPower =
+        window.matchMedia('(pointer: coarse)').matches ||
+        (navigator.hardwareConcurrency ?? 8) <= 4;
+
+      if (lowPower) {
+        return;
+      }
+
       const lenis = new Lenis({
         duration: 1.2,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),

@@ -514,9 +514,7 @@
   position: absolute;
   z-index: 2;
   border: 1px solid rgba(244, 229, 188, 0.2);
-  background: rgba(12, 15, 23, 0.78);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(12, 15, 23, 0.94);
   transition: border-color 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth), transform 0.25s var(--ease-smooth);
 }
 
@@ -869,9 +867,7 @@
   color: var(--portal-accent);
   border: 1px solid color-mix(in srgb, var(--portal-accent) 52%, transparent);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(16, 19, 26, 0.92);
 }
 
 .detail-visual h2 {
@@ -1094,9 +1090,7 @@
   color: var(--accent-light);
   border: 1px solid rgba(244, 229, 188, 0.32);
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.055);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(16, 19, 26, 0.92);
 }
 
 .story-visual-label {
@@ -1109,9 +1103,7 @@
   padding: 10px 12px;
   border: 1px solid var(--border-sutil);
   border-radius: 7px;
-  background: rgba(9, 11, 16, 0.62);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(9, 11, 16, 0.88);
   font-size: 0.82rem;
   line-height: 1.35;
 }
@@ -1171,9 +1163,7 @@
   padding: 18px;
   border: 1px solid rgba(244, 229, 188, 0.2);
   border-radius: 8px;
-  background: rgba(8, 11, 16, 0.6);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  background: rgba(8, 11, 16, 0.88);
 }
 
 .insight-icon {
@@ -1420,9 +1410,7 @@
   padding: 10px 12px;
   border: 1px solid rgba(244, 229, 188, 0.24);
   border-radius: 7px;
-  background: rgba(8, 10, 14, 0.62);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(8, 10, 14, 0.88);
   font-size: 0.78rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -1627,9 +1615,7 @@
   color: var(--portal-accent);
   border: 1px solid color-mix(in srgb, var(--portal-accent) 34%, transparent);
   border-radius: 8px;
-  background: rgba(8, 10, 14, 0.62);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(8, 10, 14, 0.86);
   box-shadow:
     0 16px 42px rgba(0, 0, 0, 0.26),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
@@ -1958,9 +1944,7 @@
   right: 18px;
   bottom: 18px;
   z-index: 2;
-  background: rgba(8, 10, 14, 0.68);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(8, 10, 14, 0.86);
 }
 
 .possibility-copy {
@@ -3740,9 +3724,7 @@ summary:focus-visible {
   background:
     linear-gradient(145deg, rgba(244, 229, 188, 0.09), transparent 38%),
     radial-gradient(ellipse at 80% 10%, rgba(23, 111, 102, 0.075), transparent 38%),
-    rgba(255, 255, 255, 0.062);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+    rgba(15, 18, 26, 0.93);
 }
 
 .calendar-placeholder {
@@ -4283,10 +4265,9 @@ summary:focus-visible {
   z-index: 60;
   pointer-events: none;
   opacity: 0;
-  mix-blend-mode: screen;
   background:
-    radial-gradient(ellipse at 50% 78%, rgba(20, 184, 166, 0.18), transparent 58%),
-    radial-gradient(ellipse at 80% 30%, rgba(20, 184, 166, 0.08), transparent 50%);
+    radial-gradient(ellipse at 50% 78%, rgba(20, 184, 166, 0.22), transparent 58%),
+    radial-gradient(ellipse at 80% 30%, rgba(20, 184, 166, 0.1), transparent 50%);
 }
 
 /* Glow del cursor (el cursor nativo se mantiene) */
