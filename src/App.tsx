@@ -37,8 +37,6 @@ import SplitText from './components/SplitText';
 import Preloader from './components/Preloader';
 import RouteTransition, { type RouteTransitionPhase } from './components/RouteTransition';
 import PathDiagram from './components/diagrams/PathDiagram';
-import SynergyDiagram from './components/diagrams/SynergyDiagram';
-import ServiceStoryRail from './components/ServiceStoryRail';
 import SmoothScroll from './components/SmoothScroll';
 import { siteConfig } from './config/siteConfig';
 import { defaultLocale, homeContent, type HomeContent, type Locale } from './content/homeContent';
@@ -100,9 +98,9 @@ const servicePortalBadges: Record<Locale, Record<RouteId, string>> = {
 };
 
 const routeTransitionTiming = {
-  closeMs: 540,
-  openMs: 720,
-  reducedMs: 120,
+  closeMs: 380,
+  openMs: 460,
+  reducedMs: 90,
 } as const;
 
 const routeTransitionLabels: Record<Locale, Record<RouteId, string>> = {
@@ -467,59 +465,6 @@ function App() {
         });
       }
 
-      const auroras = root.querySelectorAll<HTMLElement>('.hero-aurora');
-
-      if (auroras.length) {
-        const auroraTweens = Array.from(auroras).map((aurora, index) =>
-          gsap.to(aurora, {
-            x: index % 2 === 0 ? 72 : -88,
-            y: index % 2 === 0 ? 58 : -46,
-            scale: index % 2 === 0 ? 1.16 : 0.9,
-            duration: 17 + index * 6,
-            ease: 'sine.inOut',
-            repeat: -1,
-            yoyo: true,
-          }),
-        );
-        const heroSection = root.querySelector<HTMLElement>(
-          '.hero-section, .detail-hero',
-        );
-
-        if (heroSection) {
-          ScrollTrigger.create({
-            trigger: heroSection,
-            start: 'top bottom',
-            end: 'bottom top',
-            onToggle: (self) => {
-              auroraTweens.forEach((tween) =>
-                self.isActive ? tween.resume() : tween.pause(),
-              );
-            },
-          });
-        }
-      }
-
-      if (!lowPower) {
-        root.querySelectorAll<HTMLElement>('.parallax-img').forEach((image) => {
-          const drift = isCompact ? 3.5 : 5;
-
-          gsap.fromTo(
-            image,
-            { yPercent: -drift },
-            {
-              yPercent: drift,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: image.parentElement ?? image,
-                start: 'top bottom',
-                end: 'bottom top',
-                scrub: true,
-              },
-            },
-          );
-        });
-      }
-
       const trustItems = root.querySelectorAll<HTMLElement>('.trust-item');
 
       if (trustItems.length) {
@@ -640,35 +585,6 @@ function App() {
         );
       }
 
-      const mapNodes = root.querySelectorAll<HTMLElement>('.map-node');
-
-      if (mapNodes.length > 0) {
-        const nodeFloat = gsap.to(mapNodes, {
-          y: -8,
-          duration: 2.4,
-          ease: 'sine.inOut',
-          repeat: -1,
-          yoyo: true,
-          stagger: 0.22,
-        });
-
-        const decisionMap = root.querySelector<HTMLElement>('.decision-map');
-
-        if (decisionMap) {
-          ScrollTrigger.create({
-            trigger: decisionMap,
-            start: 'top bottom',
-            end: 'bottom top',
-            onToggle: (self) => {
-              if (self.isActive) {
-                nodeFloat.resume();
-              } else {
-                nodeFloat.pause();
-              }
-            },
-          });
-        }
-      }
     },
     { dependencies: [locale, routeId, isLoading], scope: mainScope },
   );
@@ -934,7 +850,11 @@ function HomePage({ content, page, locale, revealReady, onInternalLink }: HomePa
 
       <AboutCarmigeliSection content={content.about} />
 
-      <ServiceStoryRail content={content.storyRail} locale={locale} />
+      <DoorPathExperience
+        content={content}
+        locale={locale}
+        onInternalLink={onInternalLink}
+      />
 
       <MethodSection content={content.method} />
 
@@ -943,80 +863,106 @@ function HomePage({ content, page, locale, revealReady, onInternalLink }: HomePa
         onInternalLink={onInternalLink}
       />
 
-      <section
-        id="servicios"
-        className="content-section services-section route-preview-section gsap-reveal"
-        aria-labelledby="services-title"
-      >
-        <SectionIntro
-          eyebrow={content.services.eyebrow}
-          title={content.services.title}
-          body={content.services.body}
-          titleId="services-title"
-        />
-
-        <SynergyDiagram content={content.synergy} />
-
-        <div className="service-grid route-grid">
-          {content.services.paths.map((path, index) => {
-            const Icon = serviceIcons[path.icon];
-            const serviceRouteId = serviceRouteIds[index];
-            const route = siteRoutes.find((item) => item.id === serviceRouteId);
-            const media = getServiceCardMedia(serviceRouteId as VisualRouteId);
-
-            if (!route) {
-              return null;
-            }
-
-            return (
-              <motion.a
-                className={`service-card route-card service-portal service-portal-${serviceRouteId}`}
-                href={route.path}
-                key={path.title}
-                onClick={(event) => onInternalLink(event, route.path)}
-                whileHover={{ y: -8 }}
-                whileTap={{ scale: 0.99 }}
-                transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-              >
-                <div className="service-portal-media" aria-label={media?.alt ?? path.title}>
-                  <VisualMediaImage
-                    media={media}
-                    className="service-portal-image parallax-img"
-                    loading="lazy"
-                  />
-                  <span className="service-portal-shade" aria-hidden="true" />
-                  <DomainMotif routeId={serviceRouteId} variant="card" />
-                  <span className="service-portal-doors" aria-hidden="true">
-                    <span />
-                    <span />
-                    <span />
-                  </span>
-                  <BrandSymbol variant="portal" className="service-portal-symbol" />
-                  <span className="service-portal-icon service-portal-badge">
-                    <Icon size={22} aria-hidden="true" />
-                    <span>{servicePortalBadges[locale][serviceRouteId]}</span>
-                  </span>
-                </div>
-
-                <div className="service-portal-copy">
-                  <p className="panel-eyebrow">{route.label[locale]}</p>
-                  <h3>{path.title}</h3>
-                  <p>{path.body}</p>
-                  <span className="text-link">
-                    {path.cta}
-                    <ChevronRight size={16} aria-hidden="true" />
-                  </span>
-                </div>
-              </motion.a>
-            );
-          })}
-        </div>
-      </section>
-
       <ContigoPreview content={content} onInternalLink={onInternalLink} />
 
       <FaqSection content={content.faq} />
     </>
+  );
+}
+
+function DoorPathExperience({
+  content,
+  locale,
+  onInternalLink,
+}: {
+  content: HomeContent;
+  locale: Locale;
+  onInternalLink: InternalLinkHandler;
+}) {
+  return (
+    <section
+      id="servicios"
+      className="content-section door-path-section gsap-reveal"
+      aria-labelledby="services-title"
+    >
+      <div className="door-path-layout">
+        <div className="door-path-copy">
+          <p className="eyebrow">{content.services.eyebrow}</p>
+          <SplitText as="h2" id="services-title" text={content.services.title} />
+          <p>{content.services.body}</p>
+        </div>
+
+        <div className="door-path-center" aria-label={content.synergy.ariaLabel}>
+          <span className="door-path-center-mark" aria-hidden="true">
+            <BrandSymbol variant="portal" />
+          </span>
+          <strong>{content.synergy.center}</strong>
+          <p>{content.synergy.caption}</p>
+        </div>
+      </div>
+
+      <div className="door-path-stage" aria-label={content.services.title}>
+        {content.services.paths.map((path, index) => {
+          const serviceRouteId = serviceRouteIds[index];
+          const route = siteRoutes.find((item) => item.id === serviceRouteId);
+          const Icon = serviceIcons[path.icon];
+          const bridgeCopy = content.synergy.links[index];
+          const media = getServiceCardMedia(serviceRouteId as VisualRouteId);
+
+          if (!route) {
+            return null;
+          }
+
+          return (
+            <motion.a
+              className={`door-path-card door-path-card-${serviceRouteId}`}
+              href={route.path}
+              key={path.title}
+              onClick={(event) => onInternalLink(event, route.path)}
+              whileHover={{ y: -8 }}
+              whileTap={{ scale: 0.99 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+            >
+              <span className="door-path-card-number" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+
+              <span className="door-path-door" aria-hidden="true">
+                <VisualMediaImage
+                  media={media}
+                  className="door-path-image"
+                  loading="lazy"
+                />
+                <span className="door-path-image-veil" />
+                <span className="door-path-arch">
+                  <span className="door-path-leaf door-path-leaf-left" />
+                  <span className="door-path-leaf door-path-leaf-right" />
+                  <span className="door-path-threshold" />
+                </span>
+                <span className="door-path-service-icon">
+                  <Icon size={24} />
+                </span>
+              </span>
+
+              <div className="door-path-card-copy">
+                <p className="panel-eyebrow">
+                  {servicePortalBadges[locale][serviceRouteId] || route.label[locale]}
+                </p>
+                <h3 className="door-path-card-title">{path.title}</h3>
+                <p className="door-path-card-body">{path.body}</p>
+                {bridgeCopy ? (
+                  <p className="door-path-bridge">{bridgeCopy}</p>
+                ) : null}
+                <span className="door-path-link">
+                  {path.cta}
+                  <ChevronRight size={16} aria-hidden="true" />
+                </span>
+              </div>
+            </motion.a>
+          );
+        })}
+      </div>
+    </section>
   );
 }
 
@@ -1333,15 +1279,7 @@ function DetailVisual({ page, routeId }: { page: PageContent; routeId: RouteId }
     >
       <VisualMediaImage media={media} className="detail-visual-image" loading="eager" />
       <span className="detail-visual-frame" aria-hidden="true" />
-      <DomainMotif routeId={routeId} variant="detail" />
-      <span className="detail-portal-doors" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </span>
       <BrandSymbol variant="portal" className="detail-portal-symbol" />
-      <span className="detail-visual-line detail-visual-line-a" aria-hidden="true" />
-      <span className="detail-visual-line detail-visual-line-b" aria-hidden="true" />
       <span className="detail-visual-kicker">{page.visual.label}</span>
       <span className="detail-visual-icon" aria-hidden="true">
         <Icon size={32} />
@@ -1350,65 +1288,6 @@ function DetailVisual({ page, routeId }: { page: PageContent; routeId: RouteId }
       <p>{page.visual.body}</p>
     </motion.div>
   );
-}
-
-function DomainMotif({
-  routeId,
-  variant,
-}: {
-  routeId: RouteId;
-  variant: 'card' | 'detail';
-}) {
-  if (routeId === 'finanzas') {
-    return (
-      <span
-        className={`domain-motif domain-motif-credit domain-motif-${variant}`}
-        aria-hidden="true"
-      >
-        <svg viewBox="0 0 240 160" focusable="false">
-          <path className="motif-line-soft" d="M32 122h128c15 0 25-8 25-23V52c0-15-10-23-25-23H72L54 45H32c-14 0-22 8-22 22v33c0 14 8 22 22 22Z" />
-          <rect className="motif-panel" x="56" y="49" width="132" height="76" rx="10" />
-          <rect className="motif-panel motif-panel-secondary" x="84" y="70" width="132" height="76" rx="10" />
-          <path className="motif-line" d="M78 89h54M78 105h86M104 48V32M126 48V22M148 48V36" />
-          <path className="motif-line-soft" d="M176 42c19 13 31 32 33 57" />
-        </svg>
-      </span>
-    );
-  }
-
-  if (routeId === 'realEstate') {
-    return (
-      <span
-        className={`domain-motif domain-motif-home domain-motif-${variant}`}
-        aria-hidden="true"
-      >
-        <svg viewBox="0 0 240 160" focusable="false">
-          <path className="motif-line-soft" d="M28 122V76l52-42 52 42v46H28Z" />
-          <path className="motif-panel" d="M54 122V86h52v36M28 76h104M132 122h58V56h-38v34h38" />
-          <path className="motif-line" d="M162 120c0-15 12-27 27-27s27 12 27 27-12 27-27 27-27-12-27-27Z" />
-          <path className="motif-line" d="M207 138l18 18M197 120h8M80 34V18M95 46l22-18" />
-        </svg>
-      </span>
-    );
-  }
-
-  if (routeId === 'seguros') {
-    return (
-      <span
-        className={`domain-motif domain-motif-protection domain-motif-${variant}`}
-        aria-hidden="true"
-      >
-        <svg viewBox="0 0 240 160" focusable="false">
-          <path className="motif-panel" d="M120 18l76 24v45c0 45-30 75-76 91-46-16-76-46-76-91V42l76-24Z" />
-          <path className="motif-line" d="M82 96V72l38-30 38 30v24M96 96h48v42H96z" />
-          <path className="motif-line-soft" d="M60 52c21 16 42 24 60 24s39-8 60-24M72 134c30 9 66 9 96 0" />
-          <path className="motif-line" d="M43 116h34M163 116h34" />
-        </svg>
-      </span>
-    );
-  }
-
-  return null;
 }
 
 function VisualMediaImage({
@@ -1909,74 +1788,15 @@ function DecisionMap({
         return;
       }
 
-      const lines = mapEl.querySelectorAll<SVGLineElement>('.map-svg-line');
-      const pulses = mapEl.querySelectorAll<SVGCircleElement>('.map-pulse');
       const pieces = mapEl.querySelectorAll<HTMLElement>('.map-core, .map-node');
-
-      gsap.set(lines, { attr: { 'stroke-dasharray': 1, 'stroke-dashoffset': 1 } });
 
       const intro = gsap.timeline({ delay: 0.85 });
 
-      intro
-        .fromTo(
-          pieces,
-          { opacity: 0 },
-          { opacity: 1, duration: 0.7, ease: 'power2.out', stagger: 0.14 },
-        )
-        .to(
-          lines,
-          {
-            attr: { 'stroke-dashoffset': 0 },
-            duration: 1.05,
-            ease: 'power2.inOut',
-            stagger: 0.16,
-          },
-          '-=0.45',
-        );
-
-      const pulseTargets = [
-        { x: '50%', y: '14%' },
-        { x: '84%', y: '79%' },
-        { x: '16%', y: '79%' },
-      ];
-      const pulseTimelines: gsap.core.Timeline[] = [];
-
-      pulses.forEach((dot, index) => {
-        const target = pulseTargets[index];
-
-        if (!target) {
-          return;
-        }
-
-        const pulseTl = gsap.timeline({
-          repeat: -1,
-          repeatDelay: 3.4,
-          delay: 2.6 + index * 1.5,
-        });
-
-        pulseTl
-          .set(dot, { attr: { cx: '50%', cy: '50%' }, opacity: 0 })
-          .to(dot, { opacity: 0.85, duration: 0.35, ease: 'power1.in' }, 0.01)
-          .to(
-            dot,
-            { attr: { cx: target.x, cy: target.y }, duration: 2.3, ease: 'power1.inOut' },
-            0,
-          )
-          .to(dot, { opacity: 0, duration: 0.45, ease: 'power1.out' }, 1.85);
-
-        pulseTimelines.push(pulseTl);
-      });
-
-      ScrollTrigger.create({
-        trigger: mapEl,
-        start: 'top bottom',
-        end: 'bottom top',
-        onToggle: (self) => {
-          pulseTimelines.forEach((timeline) =>
-            self.isActive ? timeline.resume() : timeline.pause(),
-          );
-        },
-      });
+      intro.fromTo(
+        pieces,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.55, ease: 'power2.out', stagger: 0.1 },
+      );
     },
     { dependencies: [revealReady], scope: mapRef },
   );
@@ -2049,36 +1869,6 @@ function DecisionMap({
         />
       ) : null}
       
-      <svg className="map-svg-lines" aria-hidden="true">
-        <line
-          x1="50%"
-          y1="50%"
-          x2="50%"
-          y2="14%"
-          pathLength={1}
-          className={`map-svg-line map-svg-line-1 ${activeNode === 1 ? 'active' : ''}`}
-        />
-        <line
-          x1="50%"
-          y1="50%"
-          x2="84%"
-          y2="79%"
-          pathLength={1}
-          className={`map-svg-line map-svg-line-2 ${activeNode === 2 ? 'active' : ''}`}
-        />
-        <line
-          x1="50%"
-          y1="50%"
-          x2="16%"
-          y2="79%"
-          pathLength={1}
-          className={`map-svg-line map-svg-line-3 ${activeNode === 3 ? 'active' : ''}`}
-        />
-        <circle className="map-pulse" r="3" cx="50%" cy="50%" />
-        <circle className="map-pulse" r="3" cx="50%" cy="50%" />
-        <circle className="map-pulse" r="3" cx="50%" cy="50%" />
-      </svg>
-
       <motion.div
         className="map-core"
         whileHover={{ scale: 1.05, boxShadow: '0 20px 60px rgba(212, 175, 55, 0.22)' }}

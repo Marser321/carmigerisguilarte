@@ -186,7 +186,7 @@ export const homeContent: Record<Locale, HomeContent> = {
     hero: {
       eyebrow: 'Carmigeli Guilarte | Central Florida',
       title: 'Ordena tu camino antes de decidir tu próximo hogar.',
-      body: 'Acompaño a familias latinas en Central Florida a entender su etapa financiera, prepararse para comprar con criterio y proteger lo que están construyendo, en español e inglés.',
+      body: 'Primero claridad, luego decisión: acompaño a familias latinas en Central Florida a entender su etapa financiera, preparar una compra con criterio y proteger lo que están construyendo, en español e inglés.',
       primaryCta: 'Agendar evaluación de claridad',
       secondaryCta: 'Ver cómo se conecta todo',
       proof: ['LPT Realty', 'Seguros según licencia aplicable', 'Guía en español e inglés'],
@@ -244,32 +244,32 @@ export const homeContent: Record<Locale, HomeContent> = {
       ],
     },
     services: {
-      eyebrow: 'Tres puertas, una misma ruta',
-      title: 'Empieza por la decisión que más pesa hoy.',
-      body: 'No tienes que resolverlo todo en una llamada. La evaluación ayuda a identificar si primero conviene ordenar tus finanzas, preparar una compra o revisar protección familiar. Como las tres puertas se trabajan en un mismo sitio, cada paso aprovecha lo que ya ordenaste: más control y menos costos duplicados.',
+      eyebrow: 'Tres puertas, una misma asesora',
+      title: 'Elige la puerta que ordena lo que viene después.',
+      body: 'Finanzas, vivienda y seguros no se deciden por separado en la vida real. Verlos con una misma asesora ayuda a repetir menos, entender más y cuidar mejor cada paso.',
       paths: [
         {
           icon: 'finances',
-          title: 'Orden financiero',
-          body: 'Prioridades, documentos, compromisos y hábitos para entender qué tan preparada está tu etapa actual.',
-          cta: 'Ordenar mi etapa',
+          title: 'Ordenar antes de moverte.',
+          body: 'Prioridades, documentos, compromisos y hábitos para saber qué conviene atender antes de comprar o proteger.',
+          cta: 'Abrir orden financiero',
         },
         {
           icon: 'home',
-          title: 'Compra en Florida',
-          body: 'Acompañamiento para mirar vivienda desde tus números, tus tiempos familiares y el mercado local.',
-          cta: 'Preparar mi compra',
+          title: 'Comprar con criterio en Florida.',
+          body: 'Una conversación que conecta tus números, tus tiempos familiares y la realidad del mercado local antes de avanzar.',
+          cta: 'Abrir compra en Florida',
         },
         {
           icon: 'protection',
-          title: 'Protección familiar',
-          body: 'Orientación para revisar qué conviene cuidar según tu familia, tu hogar y tu etapa, sujeto a licencia y disponibilidad aplicable.',
-          cta: 'Revisar mi protección',
+          title: 'Proteger lo que ya estás construyendo.',
+          body: 'Orientación para revisar qué merece cuidado cuando cambian tus ingresos, tu familia, tu hogar o tu etapa.',
+          cta: 'Abrir protección familiar',
         },
       ],
     },
     synergy: {
-      center: 'Una misma asesora',
+      center: 'Una misma asesora ve el cuadro completo',
       ariaLabel:
         'Diagrama de sinergia: orden financiero, compra de vivienda y protección familiar conectados por una misma asesora.',
       nodes: [
@@ -278,12 +278,12 @@ export const homeContent: Record<Locale, HomeContent> = {
         { verb: 'Proteger', note: 'Cuidar lo que estás construyendo.' },
       ],
       links: [
-        'Tu etapa financiera define qué compra tiene sentido.',
-        'Tu compra cambia qué conviene proteger.',
-        'Lo protegido sostiene lo que ya ordenaste.',
+        'Lo financiero define qué compra puede sostenerse.',
+        'La compra cambia qué conviene revisar y cuidar.',
+        'La protección sostiene lo que tanto costó ordenar.',
       ],
       caption:
-        'Tres necesidades que se afectan entre sí, atendidas en un mismo sitio: una sola conversación que conoce tu cuadro completo, menos trámites repetidos y costos más razonables.',
+        'Tres necesidades que se afectan entre sí, atendidas en un mismo sitio: una conversación que conoce tu cuadro completo, menos duplicidad y costos más razonables según tu etapa.',
     },
     storyRail: {
       eyebrow: 'Recorrido guiado',
@@ -480,7 +480,7 @@ export const homeContent: Record<Locale, HomeContent> = {
     hero: {
       eyebrow: 'Carmigeli Guilarte | Central Florida',
       title: 'Organize the path before your next home decision.',
-      body: 'I help Latino and bilingual families in Central Florida understand their financial stage, prepare for a home decision with judgment, and protect what they are building in Spanish and English.',
+      body: 'Clarity first, decision second: I help Latino and bilingual families in Central Florida understand their financial stage, prepare a home decision with judgment, and protect what they are building in Spanish and English.',
       primaryCta: 'Schedule Clarity Evaluation',
       secondaryCta: 'See How It Connects',
       proof: ['LPT Realty', 'Insurance guidance as applicable', 'Spanish & English guidance'],
@@ -538,32 +538,32 @@ export const homeContent: Record<Locale, HomeContent> = {
       ],
     },
     services: {
-      eyebrow: 'Three doors, one connected path',
-      title: 'Start with the decision that feels heaviest today.',
-      body: 'You do not have to solve everything in one call. The evaluation helps identify whether your first step is organizing finances, preparing for a home purchase, or reviewing family protection. Because the three doors are worked in one place, each step builds on what you already organized: more control and fewer duplicated costs.',
+      eyebrow: 'Three doors, one advisor',
+      title: 'Choose the door that organizes what comes next.',
+      body: 'Finances, housing, and insurance are not decided separately in real life. Seeing them with one advisor helps you repeat less, understand more, and care for each step with better context.',
       paths: [
         {
           icon: 'finances',
-          title: 'Financial Order',
-          body: 'Priorities, documents, commitments, and habits that show how prepared your current stage may be.',
-          cta: 'Organize My Stage',
+          title: 'Organize before you move.',
+          body: 'Priorities, documents, commitments, and habits that show what needs attention before buying or protecting.',
+          cta: 'Open Financial Order',
         },
         {
           icon: 'home',
-          title: 'Buying in Florida',
-          body: 'Support for looking at a home decision through your numbers, family timing, and the local market.',
-          cta: 'Prepare My Purchase',
+          title: 'Buy with judgment in Florida.',
+          body: 'A conversation that connects your numbers, family timing, and the local market before you move forward.',
+          cta: 'Open Florida Purchase',
         },
         {
           icon: 'protection',
-          title: 'Family Protection',
-          body: 'Guidance for reviewing what may need care according to your family, home, and stage, subject to applicable license and availability.',
-          cta: 'Review Protection',
+          title: 'Protect what you are building.',
+          body: 'Guidance to review what deserves care when income, family, home, or stage changes.',
+          cta: 'Open Family Protection',
         },
       ],
     },
     synergy: {
-      center: 'One advisor',
+      center: 'One advisor sees the full picture',
       ariaLabel:
         'Synergy diagram: financial order, home buying, and family protection connected through one advisor.',
       nodes: [
@@ -572,12 +572,12 @@ export const homeContent: Record<Locale, HomeContent> = {
         { verb: 'Protect', note: 'Care for what you are building.' },
       ],
       links: [
-        'Your financial stage defines which purchase makes sense.',
-        'Your purchase changes what needs protection.',
-        'What is protected sustains what you already organized.',
+        'Your finances define which purchase can be sustained.',
+        'A purchase changes what is worth reviewing and caring for.',
+        'Protection supports what took effort to organize.',
       ],
       caption:
-        'Three needs that affect each other, looked after in one place: one conversation that knows your full picture, fewer repeated steps, and more reasonable costs.',
+        'Three needs that affect each other, looked after in one place: one conversation that knows your full picture, less duplication, and more reasonable costs for your stage.',
     },
     storyRail: {
       eyebrow: 'Guided Path',

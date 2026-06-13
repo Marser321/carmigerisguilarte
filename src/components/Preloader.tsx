@@ -22,24 +22,24 @@ export function Preloader({ onComplete }: PreloaderProps) {
   }, [onComplete]);
 
   useEffect(() => {
-    const safetyTimer = window.setTimeout(complete, shouldReduceMotion ? 420 : 3200);
+    const safetyTimer = window.setTimeout(complete, shouldReduceMotion ? 160 : 1400);
     return () => window.clearTimeout(safetyTimer);
   }, [complete, shouldReduceMotion]);
 
   useEffect(() => {
     if (shouldReduceMotion) {
-      const timer = window.setTimeout(complete, 180);
+      const timer = window.setTimeout(complete, 90);
       return () => window.clearTimeout(timer);
     }
 
     if (index === WORDS.length - 1) {
-      const timer = window.setTimeout(complete, 800);
+      const timer = window.setTimeout(complete, 260);
       return () => window.clearTimeout(timer);
     }
 
     const timer = window.setTimeout(() => {
       setIndex((currentIndex) => currentIndex + 1);
-    }, 520);
+    }, 300);
 
     return () => window.clearTimeout(timer);
   }, [complete, index, shouldReduceMotion]);
@@ -50,7 +50,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
       style={{ background: 'transparent' }}
       exit={{
         opacity: shouldReduceMotion ? 0 : 1,
-        transition: { duration: 0.95 }
+        transition: { duration: 0.42 }
       }}
     >
       {/* Cinematic Split panels */}
@@ -61,7 +61,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
             initial={{ x: 0 }}
             exit={{
               x: '-100%',
-              transition: { duration: 0.85, ease: [0.76, 0, 0.24, 1] }
+              transition: { duration: 0.46, ease: [0.76, 0, 0.24, 1] }
             }}
           />
           <motion.div
@@ -69,7 +69,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
             initial={{ y: 0 }}
             exit={{
               y: '-100%',
-              transition: { duration: 0.85, ease: [0.76, 0, 0.24, 1], delay: 0.05 }
+              transition: { duration: 0.46, ease: [0.76, 0, 0.24, 1], delay: 0.03 }
             }}
           />
           <motion.div
@@ -77,7 +77,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
             initial={{ x: 0 }}
             exit={{
               x: '100%',
-              transition: { duration: 0.85, ease: [0.76, 0, 0.24, 1] }
+              transition: { duration: 0.46, ease: [0.76, 0, 0.24, 1] }
             }}
           />
         </>
@@ -93,7 +93,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
         exit={{
           opacity: 0,
           scale: 0.94,
-          transition: { duration: 0.38, ease: 'easeIn' }
+          transition: { duration: 0.2, ease: 'easeIn' }
         }}
       >
         <div className="preloader-word-wrap">
@@ -102,7 +102,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
             initial={shouldReduceMotion ? false : { y: 42, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={shouldReduceMotion ? undefined : { y: -42, opacity: 0 }}
-            transition={{ duration: 0.36, ease: [0.215, 0.61, 0.355, 1] }}
+            transition={{ duration: 0.24, ease: [0.215, 0.61, 0.355, 1] }}
           >
             {WORDS[index]}
           </motion.h1>
@@ -113,7 +113,7 @@ export function Preloader({ onComplete }: PreloaderProps) {
             className="preloader-progress"
             initial={{ scaleX: 0 }}
             animate={{ scaleX: (index + 1) / WORDS.length }}
-            transition={{ duration: 0.42, ease: 'easeOut' }}
+            transition={{ duration: 0.24, ease: 'easeOut' }}
           />
         </div>
       </motion.div>

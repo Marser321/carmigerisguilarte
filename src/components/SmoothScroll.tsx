@@ -32,13 +32,13 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
       }
 
       const lenis = new Lenis({
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        duration: 0.72,
+        easing: (t) => 1 - Math.pow(1 - t, 3),
         orientation: 'vertical',
         gestureOrientation: 'vertical',
         smoothWheel: true,
-        wheelMultiplier: 1,
-        touchMultiplier: 1.5,
+        wheelMultiplier: 0.92,
+        touchMultiplier: 1.15,
       });
 
       lenisRef.current = lenis;
@@ -49,7 +49,6 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
       };
 
       gsap.ticker.add(updatePhysics);
-      gsap.ticker.lagSmoothing(0);
 
       return () => {
         lenis.off('scroll', ScrollTrigger.update);

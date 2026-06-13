@@ -55,12 +55,12 @@ export function RouteTransition({ label, routeName, routeId, phase }: RouteTrans
               <motion.span
                 className="door-leaf door-leaf-left"
                 style={{ willChange: 'transform' }}
-                initial={{ x: closing ? '-100%' : '0%' }}
-                animate={{ x: closing ? '0%' : '-100%' }}
+                initial={{ rotateY: closing ? -16 : 0, x: closing ? '-104%' : '0%' }}
+                animate={{ rotateY: closing ? 0 : -18, x: closing ? '0%' : '-104%' }}
                 transition={{
-                  duration: closing ? 0.5 : 0.64,
+                  duration: closing ? 0.36 : 0.42,
                   ease: closing ? closeEase : openEase,
-                  delay: closing ? 0 : 0.06,
+                  delay: closing ? 0 : 0.03,
                 }}
               >
                 <span className="door-arch-half" />
@@ -68,12 +68,12 @@ export function RouteTransition({ label, routeName, routeId, phase }: RouteTrans
               <motion.span
                 className="door-leaf door-leaf-right"
                 style={{ willChange: 'transform' }}
-                initial={{ x: closing ? '100%' : '0%' }}
-                animate={{ x: closing ? '0%' : '100%' }}
+                initial={{ rotateY: closing ? 16 : 0, x: closing ? '104%' : '0%' }}
+                animate={{ rotateY: closing ? 0 : 18, x: closing ? '0%' : '104%' }}
                 transition={{
-                  duration: closing ? 0.5 : 0.64,
+                  duration: closing ? 0.36 : 0.42,
                   ease: closing ? closeEase : openEase,
-                  delay: closing ? 0 : 0.06,
+                  delay: closing ? 0 : 0.03,
                 }}
               >
                 <span className="door-arch-half" />
@@ -84,8 +84,8 @@ export function RouteTransition({ label, routeName, routeId, phase }: RouteTrans
                 animate={{ opacity: closing ? 1 : 0 }}
                 transition={
                   closing
-                    ? { delay: 0.34, duration: 0.18, ease: 'easeOut' }
-                    : { duration: 0.26, ease: 'easeIn' }
+                    ? { delay: 0.24, duration: 0.14, ease: 'easeOut' }
+                    : { duration: 0.18, ease: 'easeIn' }
                 }
               />
               <span className="door-grain" />
@@ -101,8 +101,8 @@ export function RouteTransition({ label, routeName, routeId, phase }: RouteTrans
               y: closing || shouldReduceMotion ? 0 : -16,
             }}
             transition={{
-              duration: shouldReduceMotion ? 0.12 : closing ? 0.28 : 0.18,
-              delay: shouldReduceMotion || !closing ? 0 : 0.14,
+              duration: shouldReduceMotion ? 0.1 : closing ? 0.2 : 0.14,
+              delay: shouldReduceMotion || !closing ? 0 : 0.08,
               ease: 'easeOut',
             }}
           >

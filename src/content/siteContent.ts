@@ -115,7 +115,7 @@ export const pageContent: Record<Locale, Record<RouteId, PageContent>> = {
       seoTitle: 'Carmigeli Guilarte | Finanzas, vivienda y protección en Florida',
       eyebrow: 'Carmigeli Guilarte | Florida Central',
       title: 'Una ruta clara para ordenar, comprar y proteger.',
-      body: 'Guía para familias latinas que quieren entender su etapa financiera, prepararse para comprar vivienda en Florida y cuidar lo que están construyendo.',
+      body: 'Primero claridad, luego decisión: guía para familias latinas que quieren entender su etapa financiera, prepararse para comprar vivienda en Florida y cuidar lo que están construyendo.',
       primaryCta: 'Agendar evaluación de claridad',
       secondaryCta: 'Ver cómo se conecta todo',
       secondaryHref: '#sobre-carmigeli',
@@ -133,7 +133,7 @@ export const pageContent: Record<Locale, Record<RouteId, PageContent>> = {
         {
           eyebrow: 'Ruta integrada',
           title: 'Tres puertas, una misma conversación familiar.',
-          body: 'La home no separa servicios por catálogo. Ayuda a entender si hoy pesa más ordenar finanzas, preparar una compra o revisar protección.',
+          body: 'La home no separa servicios por catálogo. Ayuda a entender cómo finanzas, vivienda y protección se afectan entre sí antes de abrir la puerta correcta.',
           items: [
             'Inicio para mirar tu etapa sin presión.',
             'Rutas internas para profundizar según la decisión que más pesa.',
@@ -384,7 +384,7 @@ export const pageContent: Record<Locale, Record<RouteId, PageContent>> = {
       seoTitle: 'Carmigeli Guilarte | Finances, Home Decisions & Protection in Florida',
       eyebrow: 'Carmigeli Guilarte | Central Florida',
       title: 'A clear path to organize, buy, and protect.',
-      body: 'Guidance for Latino and bilingual families who want to understand their financial stage, prepare for a home decision in Florida, and care for what they are building.',
+      body: 'Clarity first, decision second: guidance for Latino and bilingual families who want to understand their financial stage, prepare for a home decision in Florida, and care for what they are building.',
       primaryCta: 'Schedule Clarity Evaluation',
       secondaryCta: 'See How It Connects',
       secondaryHref: '#sobre-carmigeli',
@@ -402,7 +402,7 @@ export const pageContent: Record<Locale, Record<RouteId, PageContent>> = {
         {
           eyebrow: 'Integrated path',
           title: 'Three doors, one family conversation.',
-          body: 'The home page does not separate services into a catalog. It helps visitors understand whether the first step is financial order, home preparation, or protection.',
+          body: 'The home page does not separate services into a catalog. It helps visitors understand how finances, housing, and protection affect each other before opening the right door.',
           items: [
             'A starting point to look at your stage without pressure.',
             'Internal routes that go deeper into the decision that matters most.',
