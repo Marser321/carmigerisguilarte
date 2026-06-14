@@ -63,8 +63,8 @@ export const siteRoutes: SiteRoute[] = [
     id: 'finanzas',
     path: '/finanzas',
     label: {
-      es: 'Finanzas',
-      en: 'Finances',
+      es: 'Crédito',
+      en: 'Credit',
     },
     ariaLabel: {
       es: 'Ver claridad financiera',
@@ -114,26 +114,26 @@ export const pageContent: Record<Locale, Record<RouteId, PageContent>> = {
     home: {
       seoTitle: 'Carmigeli Guilarte | Finanzas, vivienda y protección en Florida',
       eyebrow: 'Carmigeli Guilarte | Florida Central',
-      title: 'Una ruta clara para ordenar, comprar y proteger.',
-      body: 'Primero claridad, luego decisión: guía para familias latinas que quieren entender su etapa financiera, prepararse para comprar vivienda en Florida y cuidar lo que están construyendo.',
+      title: 'Comprende antes de decidir: crédito, vivienda y protección.',
+      body: 'Una guía para familias latinas que quieren mirar su crédito, preparar una compra en Florida y cuidar salud, familia y patrimonio sin presión ni promesas vacías.',
       primaryCta: 'Agendar evaluación de claridad',
       secondaryCta: 'Ver cómo se conecta todo',
       secondaryHref: '#sobre-carmigeli',
       highlights: [
-        { label: 'Idioma', value: 'Español e inglés para familias latinas' },
+        { label: 'Promesa', value: 'Comprender antes de decidir' },
         { label: 'Territorio', value: 'Orlando, Kissimmee y Florida Central' },
-        { label: 'Enfoque', value: 'Finanzas, vivienda y protección conectadas' },
+        { label: 'Enfoque', value: 'Salud, crédito y patrimonio' },
       ],
       visual: {
-        label: 'Ruta de confianza',
-        title: 'Primero claridad, luego decisión',
-        body: 'La primera conversación identifica qué puerta conviene abrir antes de avanzar.',
+        label: 'Guía integral',
+        title: 'Una voz, una guía, un propósito',
+        body: 'La primera conversación identifica qué necesita más claridad antes de avanzar.',
       },
       sections: [
         {
           eyebrow: 'Ruta integrada',
-          title: 'Tres puertas, una misma conversación familiar.',
-          body: 'La home no separa servicios por catálogo. Ayuda a entender cómo finanzas, vivienda y protección se afectan entre sí antes de abrir la puerta correcta.',
+          title: 'Salud, crédito y patrimonio en una misma conversación familiar.',
+          body: 'La home no separa servicios por catálogo. Ayuda a entender cómo crédito, vivienda y protección se afectan entre sí antes de elegir el siguiente paso.',
           items: [
             'Inicio para mirar tu etapa sin presión.',
             'Rutas internas para profundizar según la decisión que más pesa.',
@@ -144,7 +144,7 @@ export const pageContent: Record<Locale, Record<RouteId, PageContent>> = {
     },
     finanzas: {
       seoTitle: 'Orden financiero para familias en Florida | Carmigeli Guilarte',
-      eyebrow: 'Orden financiero',
+      eyebrow: 'Crédito y orden financiero',
       title: 'Antes de comprar o proteger, conviene ordenar la etapa actual.',
       body: 'Una evaluación de claridad ayuda a bajar el ruido financiero, revisar documentos y separar lo urgente de lo importante antes de decisiones grandes.',
       pathDiagram: {
@@ -164,8 +164,8 @@ export const pageContent: Record<Locale, Record<RouteId, PageContent>> = {
         { label: 'Siempre', value: 'Sin presión ni promesas absolutas' },
       ],
       visual: {
-        label: 'Puerta de orden',
-        title: 'Documentos, prioridades y margen real',
+        label: 'Claridad financiera',
+        title: 'Crédito, documentos y margen real',
         body: 'La conversación traduce dudas financieras en próximos pasos comprensibles.',
       },
       sections: [
@@ -225,7 +225,7 @@ export const pageContent: Record<Locale, Record<RouteId, PageContent>> = {
         { label: 'Foco', value: 'Preparación antes de decisión' },
       ],
       visual: {
-        label: 'Puerta de vivienda',
+        label: 'Decisión de vivienda',
         title: 'Números, zona y momento familiar',
         body: 'La compra se piensa conectando etapa financiera, contexto local y expectativas reales.',
       },
@@ -286,7 +286,7 @@ export const pageContent: Record<Locale, Record<RouteId, PageContent>> = {
         { label: 'Objetivo', value: 'Cuidar continuidad familiar' },
       ],
       visual: {
-        label: 'Puerta de protección',
+        label: 'Protección familiar',
         title: 'Familia, cobertura y continuidad',
         body: 'La revisión mira qué podría cambiar cuando avanzan tus finanzas o una decisión de vivienda.',
       },
@@ -383,26 +383,26 @@ export const pageContent: Record<Locale, Record<RouteId, PageContent>> = {
     home: {
       seoTitle: 'Carmigeli Guilarte | Finances, Home Decisions & Protection in Florida',
       eyebrow: 'Carmigeli Guilarte | Central Florida',
-      title: 'A clear path to organize, buy, and protect.',
-      body: 'Clarity first, decision second: guidance for Latino and bilingual families who want to understand their financial stage, prepare for a home decision in Florida, and care for what they are building.',
+      title: 'Understand before deciding: credit, housing, and protection.',
+      body: 'Guidance for Latino and bilingual families who want to look at credit, prepare a Florida home decision, and care for health, family, and wealth without pressure or empty promises.',
       primaryCta: 'Schedule Clarity Evaluation',
       secondaryCta: 'See How It Connects',
       secondaryHref: '#sobre-carmigeli',
       highlights: [
-        { label: 'Language', value: 'Spanish and English for Latino families' },
+        { label: 'Promise', value: 'Understand before deciding' },
         { label: 'Area', value: 'Orlando, Kissimmee & Central Florida' },
-        { label: 'Focus', value: 'Connected finances, housing, and protection' },
+        { label: 'Focus', value: 'Health, credit, and wealth' },
       ],
       visual: {
-        label: 'Trust Path',
-        title: 'Clarity first, decision second',
-        body: 'The first conversation identifies which door should open before moving forward.',
+        label: 'Integrated Guidance',
+        title: 'One voice, one guide, one purpose',
+        body: 'The first conversation identifies what needs more clarity before moving forward.',
       },
       sections: [
         {
           eyebrow: 'Integrated path',
-          title: 'Three doors, one family conversation.',
-          body: 'The home page does not separate services into a catalog. It helps visitors understand how finances, housing, and protection affect each other before opening the right door.',
+          title: 'Health, credit, and wealth in one family conversation.',
+          body: 'The home page does not separate services into a catalog. It helps visitors understand how credit, housing, and protection affect each other before choosing the next step.',
           items: [
             'A starting point to look at your stage without pressure.',
             'Internal routes that go deeper into the decision that matters most.',
@@ -413,7 +413,7 @@ export const pageContent: Record<Locale, Record<RouteId, PageContent>> = {
     },
     finanzas: {
       seoTitle: 'Financial Order for Families in Florida | Carmigeli Guilarte',
-      eyebrow: 'Financial order',
+      eyebrow: 'Credit and financial order',
       title: 'Before buying or protecting, organize the stage you are in.',
       body: 'A clarity evaluation helps lower financial noise, review documents, and separate what is urgent from what matters before larger decisions.',
       pathDiagram: {
@@ -433,8 +433,8 @@ export const pageContent: Record<Locale, Record<RouteId, PageContent>> = {
         { label: 'Always', value: 'No pressure or absolute promises' },
       ],
       visual: {
-        label: 'Order Door',
-        title: 'Documents, priorities, and real margin',
+        label: 'Financial Clarity',
+        title: 'Credit, documents, and real margin',
         body: 'The conversation turns financial questions into next steps that are easier to understand.',
       },
       sections: [
@@ -494,7 +494,7 @@ export const pageContent: Record<Locale, Record<RouteId, PageContent>> = {
         { label: 'Focus', value: 'Preparation before decision' },
       ],
       visual: {
-        label: 'Home Door',
+        label: 'Home Decision',
         title: 'Numbers, area, and family timing',
         body: 'A purchase is considered by connecting financial stage, local context, and realistic expectations.',
       },
@@ -555,7 +555,7 @@ export const pageContent: Record<Locale, Record<RouteId, PageContent>> = {
         { label: 'Goal', value: 'Care for family continuity' },
       ],
       visual: {
-        label: 'Protection Door',
+        label: 'Family Protection',
         title: 'Coverage, family, and continuity',
         body: 'The review looks at what may change when your finances or a home decision move forward.',
       },

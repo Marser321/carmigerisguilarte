@@ -104,10 +104,9 @@
   min-height: 100vh;
   overflow-x: hidden;
   background:
-    radial-gradient(ellipse at 12% -12%, rgba(244, 229, 188, 0.13), transparent 42%),
-    radial-gradient(ellipse at 88% 6%, rgba(23, 111, 102, 0.16), transparent 44%),
-    radial-gradient(ellipse at 50% 112%, rgba(181, 78, 55, 0.12), transparent 48%),
-    linear-gradient(180deg, #0b0d12 0%, #090c12 46%, #111016 100%);
+    radial-gradient(ellipse at 10% -10%, rgba(244, 229, 188, 0.1), transparent 40%),
+    radial-gradient(ellipse at 88% 4%, rgba(23, 111, 102, 0.1), transparent 42%),
+    linear-gradient(180deg, #101217 0%, #0d1117 52%, #121218 100%);
 }
 
 .site-shell::before {
@@ -122,7 +121,7 @@
     linear-gradient(135deg, rgba(23, 111, 102, 0.08), transparent 40%),
     linear-gradient(315deg, rgba(181, 78, 55, 0.065), transparent 44%);
   background-size: 240px 240px, auto, auto, auto, auto;
-  opacity: 0.38;
+  opacity: 0.16;
   mix-blend-mode: soft-light;
 }
 
@@ -138,8 +137,8 @@
     max(24px, env(safe-area-inset-left));
   background: rgba(11, 13, 18, 0.82);
   border-bottom: 1px solid var(--border-sutil);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 .brand-lockup,
@@ -475,8 +474,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.28;
-  filter: saturate(0.86) contrast(1.04);
+  opacity: 0.34;
+  filter: saturate(0.96) contrast(1.02) brightness(0.92);
   mask-image: radial-gradient(circle at 54% 50%, black, transparent 76%);
   pointer-events: none;
 }
@@ -486,7 +485,7 @@
   position: absolute;
   z-index: 2;
   border: 1px solid rgba(244, 229, 188, 0.2);
-  background: rgba(12, 15, 23, 0.94);
+  background: rgba(12, 15, 23, 0.86);
   transition: border-color 0.3s var(--ease-smooth), box-shadow 0.3s var(--ease-smooth), transform 0.25s var(--ease-smooth);
 }
 
@@ -758,9 +757,9 @@
 .detail-visual-has-media::after {
   opacity: 1;
   background:
-    radial-gradient(ellipse at 30% 18%, var(--portal-glow), transparent 36%),
-    linear-gradient(180deg, rgba(8, 10, 14, 0.04), rgba(8, 10, 14, 0.72)),
-    linear-gradient(90deg, rgba(8, 10, 14, 0.32), transparent 58%);
+    radial-gradient(ellipse at 30% 18%, var(--portal-glow), transparent 38%),
+    linear-gradient(180deg, rgba(8, 10, 14, 0.03), rgba(8, 10, 14, 0.56)),
+    linear-gradient(90deg, rgba(8, 10, 14, 0.22), transparent 60%);
 }
 
 .detail-visual-image {
@@ -770,7 +769,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.88) contrast(1.04);
+  filter: saturate(0.96) contrast(1.02) brightness(0.96);
 }
 
 .detail-visual > :not(.detail-visual-image):not(.detail-visual-frame) {
@@ -782,7 +781,7 @@
   position: absolute;
   inset: 13%;
   z-index: 2;
-  border: 1px solid color-mix(in srgb, var(--portal-accent) 44%, transparent);
+  border: 1px solid color-mix(in srgb, var(--portal-accent) 28%, transparent);
   border-radius: 8px;
   transform: rotate(-5deg);
 }
@@ -871,7 +870,7 @@
   background-position: var(--section-photo-position);
   background-repeat: no-repeat;
   background-size: var(--section-photo-size);
-  filter: saturate(0.68) contrast(1.08);
+  filter: saturate(0.78) contrast(1.02) brightness(0.92);
   opacity: var(--section-photo-opacity);
 }
 
@@ -940,9 +939,9 @@
 }
 
 .about-section {
-  --section-photo: url('./assets/generated/about-atmosphere-pen-v1.webp');
-  --section-photo-opacity: 0.14;
-  --section-photo-position: center 40%;
+  --section-photo: url('./assets/generated/financial-guidance-v2.webp');
+  --section-photo-opacity: 0.08;
+  --section-photo-position: 72% 38%;
   --section-band:
     linear-gradient(90deg, rgba(8, 11, 17, 0.78), rgba(8, 11, 17, 0.36) 48%, rgba(20, 18, 22, 0.72)),
     linear-gradient(180deg, rgba(244, 229, 188, 0.06), rgba(8, 11, 17, 0.24));
@@ -1103,16 +1102,17 @@
 }
 
 .door-path-section {
-  --section-photo: none;
-  --section-photo-opacity: 0;
+  --section-photo: url('./assets/generated/financial-guidance-v2.webp');
+  --section-photo-opacity: 0.08;
+  --section-photo-position: center 52%;
   --section-band:
-    linear-gradient(180deg, rgba(8, 11, 17, 0.18), rgba(8, 11, 17, 0.68)),
-    linear-gradient(118deg, rgba(244, 229, 188, 0.055), transparent 46%);
+    linear-gradient(180deg, rgba(8, 11, 17, 0.1), rgba(8, 11, 17, 0.44)),
+    linear-gradient(118deg, rgba(244, 229, 188, 0.04), transparent 46%);
   --section-veil:
-    linear-gradient(90deg, rgba(8, 11, 17, 0.74), rgba(8, 11, 17, 0.18) 48%, rgba(8, 11, 17, 0.72)),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.028), transparent 42%);
-  padding-top: 102px;
-  padding-bottom: 112px;
+    linear-gradient(90deg, rgba(8, 11, 17, 0.66), rgba(8, 11, 17, 0.12) 48%, rgba(8, 11, 17, 0.62)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent 42%);
+  padding-top: 96px;
+  padding-bottom: 118px;
   border-bottom: 1px solid var(--border-sutil);
 }
 
@@ -1121,7 +1121,7 @@
   grid-template-columns: minmax(0, 0.96fr) minmax(320px, 0.84fr);
   gap: 42px;
   align-items: end;
-  margin-bottom: 42px;
+  margin-bottom: 48px;
 }
 
 .door-path-copy {
@@ -1149,14 +1149,14 @@
 .door-path-center {
   position: relative;
   min-width: 0;
-  padding: 28px;
+  padding: 26px;
   border: 1px solid rgba(244, 229, 188, 0.2);
   border-radius: 8px;
   background:
     linear-gradient(145deg, rgba(244, 229, 188, 0.075), transparent 46%),
     rgba(255, 255, 255, 0.045);
   box-shadow:
-    0 24px 80px rgba(0, 0, 0, 0.18),
+    0 18px 48px rgba(0, 0, 0, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
@@ -1196,7 +1196,7 @@
   position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  gap: 24px;
 }
 
 .door-path-card {
@@ -1211,12 +1211,13 @@
   border: 1px solid rgba(244, 229, 188, 0.18);
   border-radius: 8px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.018)),
-    rgba(8, 10, 14, 0.78);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.018)),
+    rgba(14, 17, 23, 0.72);
   box-shadow:
-    0 26px 90px rgba(0, 0, 0, 0.18),
+    0 18px 46px rgba(0, 0, 0, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.06);
   isolation: isolate;
+  transition: border-color 220ms var(--ease-smooth), background 220ms var(--ease-smooth);
 }
 
 .door-path-card-finanzas {
@@ -1240,7 +1241,8 @@
   inset: 0;
   z-index: -1;
   background: linear-gradient(145deg, color-mix(in srgb, var(--portal-accent) 11%, transparent), transparent 48%);
-  opacity: 0.58;
+  opacity: 0.34;
+  transition: opacity 260ms var(--ease-smooth);
 }
 
 .door-path-card-number {
@@ -1257,12 +1259,12 @@
 .door-path-door {
   position: relative;
   display: grid;
-  min-height: 308px;
+  min-height: 286px;
   overflow: hidden;
   place-items: center;
   border-bottom: 1px solid rgba(244, 229, 188, 0.12);
-  background: rgba(8, 10, 14, 0.9);
-  perspective: 900px;
+  background: rgba(8, 10, 14, 0.58);
+  perspective: none;
 }
 
 .door-path-image {
@@ -1272,11 +1274,9 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  filter: saturate(0.94) contrast(1.04) brightness(0.82);
+  filter: saturate(0.96) contrast(1.02) brightness(0.96);
   transform: scale(1.01);
-  transition:
-    filter 420ms var(--ease-smooth),
-    transform 520ms var(--ease-smooth);
+  transition: transform 360ms var(--ease-smooth);
 }
 
 .door-path-image-veil {
@@ -1284,9 +1284,9 @@
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(ellipse at 50% 20%, var(--portal-glow), transparent 44%),
-    linear-gradient(180deg, rgba(8, 10, 14, 0.08), rgba(8, 10, 14, 0.68)),
-    linear-gradient(90deg, rgba(8, 10, 14, 0.34), transparent 58%);
+    radial-gradient(ellipse at 50% 18%, var(--portal-glow), transparent 42%),
+    linear-gradient(180deg, rgba(8, 10, 14, 0.02), rgba(8, 10, 14, 0.42)),
+    linear-gradient(90deg, rgba(8, 10, 14, 0.18), transparent 60%);
   pointer-events: none;
 }
 
@@ -1314,9 +1314,9 @@
 .door-path-arch {
   position: relative;
   z-index: 2;
-  display: block;
-  width: min(64%, 218px);
-  height: 238px;
+  display: none;
+  width: min(60%, 204px);
+  height: 222px;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--portal-accent) 66%, transparent);
   border-radius: 999px 999px 10px 10px;
@@ -1324,8 +1324,8 @@
     linear-gradient(90deg, rgba(255, 255, 255, 0.055), transparent 38%, rgba(255, 255, 255, 0.05)),
     rgba(8, 10, 14, 0.3);
   box-shadow:
-    0 18px 58px rgba(0, 0, 0, 0.24),
-    0 0 46px var(--portal-glow),
+    0 12px 34px rgba(0, 0, 0, 0.18),
+    0 0 24px var(--portal-glow),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
@@ -1343,10 +1343,11 @@
   bottom: 0;
   width: 50%;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 30%),
-    linear-gradient(90deg, rgba(8, 10, 14, 0.5), rgba(8, 10, 14, 0.18));
-  transition: transform 420ms var(--ease-smooth), background 420ms var(--ease-smooth);
-  will-change: transform;
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), transparent 30%),
+    linear-gradient(90deg, rgba(8, 10, 14, 0.42), rgba(8, 10, 14, 0.18));
+  opacity: 0.9;
+  transition: transform 320ms var(--ease-smooth), opacity 320ms var(--ease-smooth);
+  will-change: auto;
 }
 
 .door-path-leaf-left {
@@ -1417,10 +1418,11 @@
 
 .door-path-bridge {
   color: var(--text);
-  padding-left: 13px;
-  border-left: 1px solid color-mix(in srgb, var(--portal-accent) 52%, transparent);
-  font-size: 0.88rem;
-  line-height: 1.48;
+  padding-left: 11px;
+  border-left: 1px solid color-mix(in srgb, var(--portal-accent) 38%, transparent);
+  font-size: 0.84rem;
+  line-height: 1.44;
+  opacity: 0.78;
 }
 
 .door-path-link {
@@ -1442,22 +1444,31 @@
 .door-path-card:hover,
 .door-path-card:focus-visible {
   border-color: color-mix(in srgb, var(--portal-accent) 54%, transparent);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.034), rgba(255, 255, 255, 0.016)),
+    rgba(8, 10, 14, 0.72);
+}
+
+.door-path-card:hover::before,
+.door-path-card:focus-visible::before {
+  opacity: 0.46;
 }
 
 .door-path-card:hover .door-path-image,
 .door-path-card:focus-visible .door-path-image {
-  filter: saturate(1.04) contrast(1.06) brightness(0.9);
-  transform: scale(1.045);
+  transform: scale(1.018);
 }
 
 .door-path-card:hover .door-path-leaf-left,
 .door-path-card:focus-visible .door-path-leaf-left {
-  transform: translateX(-10px) rotateY(-16deg);
+  opacity: 0.72;
+  transform: translate3d(-7px, 0, 0) scaleX(0.92);
 }
 
 .door-path-card:hover .door-path-leaf-right,
 .door-path-card:focus-visible .door-path-leaf-right {
-  transform: translateX(10px) rotateY(16deg);
+  opacity: 0.72;
+  transform: translate3d(7px, 0, 0) scaleX(0.92);
 }
 
 .door-path-card:hover .door-path-link svg,
@@ -1706,12 +1717,12 @@
 }
 
 .detail-content-section {
-  --section-photo: url('./assets/generated/door-finanzas-glass-v1.webp');
-  --section-photo-opacity: 0.15;
+  --section-photo: url('./assets/generated/financial-guidance-v2.webp');
+  --section-photo-opacity: 0.1;
   --section-photo-position: center 55%;
   --section-band:
-    linear-gradient(180deg, rgba(8, 11, 17, 0.32), rgba(17, 20, 27, 0.66)),
-    linear-gradient(112deg, rgba(244, 229, 188, 0.062), transparent 42%);
+    linear-gradient(180deg, rgba(8, 11, 17, 0.22), rgba(17, 20, 27, 0.52)),
+    linear-gradient(112deg, rgba(244, 229, 188, 0.045), transparent 42%);
   --section-veil:
     radial-gradient(ellipse at 16% 22%, rgba(23, 111, 102, 0.082), transparent 36%),
     radial-gradient(ellipse at 82% 78%, rgba(181, 78, 55, 0.062), transparent 42%);
@@ -1719,8 +1730,8 @@
 }
 
 [data-route='realEstate'] .detail-content-section {
-  --section-photo: url('./assets/generated/door-real-estate-facade-v1.webp');
-  --section-photo-opacity: 0.16;
+  --section-photo: url('./assets/generated/home-planning-v2.webp');
+  --section-photo-opacity: 0.11;
   --section-photo-position: center 58%;
   --section-band:
     linear-gradient(180deg, rgba(10, 13, 19, 0.36), rgba(28, 24, 21, 0.68)),
@@ -1728,8 +1739,8 @@
 }
 
 [data-route='seguros'] .detail-content-section {
-  --section-photo: url('./assets/generated/door-seguros-family-v1.webp');
-  --section-photo-opacity: 0.15;
+  --section-photo: url('./assets/generated/family-protection-conversation-v2.webp');
+  --section-photo-opacity: 0.11;
   --section-photo-position: center 58%;
   --section-band:
     linear-gradient(180deg, rgba(8, 11, 17, 0.32), rgba(13, 34, 31, 0.62)),
@@ -1737,8 +1748,8 @@
 }
 
 [data-route='contigoPlus'] .detail-content-section {
-  --section-photo: url('./assets/generated/contigo-plus-corridor-v1.webp');
-  --section-photo-opacity: 0.13;
+  --section-photo: url('./assets/generated/contigo-plus-platform-v1.webp');
+  --section-photo-opacity: 0.1;
   --section-photo-position: center;
   --section-band:
     linear-gradient(180deg, rgba(6, 18, 17, 0.32), rgba(8, 42, 38, 0.66)),
@@ -2485,15 +2496,15 @@ summary:focus-visible {
 .manifesto-card {
   padding: 64px 48px;
   text-align: center;
-  border-radius: 12px;
-  background: hsla(224, 25%, 11%, 0.55);
-  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.4);
+  border-radius: 8px;
+  background: hsla(224, 25%, 11%, 0.46);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.24);
   position: relative;
   overflow: hidden;
 }
 
 [data-theme="contigo"] .manifesto-card {
-  background: hsla(168, 44%, 11%, 0.55);
+  background: hsla(168, 44%, 11%, 0.46);
 }
 
 .manifesto-card::before {
@@ -2504,13 +2515,12 @@ summary:focus-visible {
   width: 200%;
   height: 200%;
   pointer-events: none;
-  background: radial-gradient(circle at center, rgba(244, 229, 188, 0.05), transparent 50%);
-  animation: slow-rotate 40s linear infinite;
+  background: radial-gradient(circle at center, rgba(244, 229, 188, 0.04), transparent 50%);
   z-index: 0;
 }
 
 [data-theme="contigo"] .manifesto-card::before {
-  background: radial-gradient(circle at center, rgba(20, 184, 166, 0.05), transparent 50%);
+  background: radial-gradient(circle at center, rgba(20, 184, 166, 0.04), transparent 50%);
 }
 
 @keyframes slow-rotate {
@@ -2993,57 +3003,51 @@ summary:focus-visible {
 
 .page-home::before {
   background:
-    linear-gradient(90deg, rgba(8, 11, 17, 0.9), rgba(8, 11, 17, 0.46) 48%, rgba(8, 11, 17, 0.84)),
-    linear-gradient(118deg, rgba(244, 229, 188, 0.09), transparent 42%),
-    repeating-linear-gradient(
-      90deg,
-      rgba(244, 229, 188, 0.025) 0,
-      rgba(244, 229, 188, 0.025) 1px,
-      transparent 1px,
-      transparent 124px
-    ),
-    url('./assets/generated/home-decision-map-v1.webp');
-  background-position: center, center, center, 58% center;
+    linear-gradient(90deg, rgba(8, 11, 17, 0.88), rgba(8, 11, 17, 0.5) 52%, rgba(8, 11, 17, 0.78)),
+    radial-gradient(ellipse at 15% 20%, rgba(244, 229, 188, 0.08), transparent 38%),
+    radial-gradient(ellipse at 82% 18%, rgba(23, 111, 102, 0.07), transparent 40%),
+    url('./assets/generated/financial-guidance-v2.webp');
+  background-position: center, center, center, 60% center;
   background-repeat: no-repeat;
   background-size: auto, auto, auto, cover;
-  opacity: 0.7;
+  opacity: 0.78;
   mask-image: linear-gradient(180deg, black 0%, black 72%, transparent 100%);
 }
 
 .page-home::after {
   background:
-    radial-gradient(ellipse at 52% 24%, rgba(255, 255, 255, 0.05), transparent 34%),
-    linear-gradient(180deg, transparent 0%, rgba(8, 11, 17, 0.42) 100%),
-    linear-gradient(112deg, rgba(244, 229, 188, 0.05), transparent 44%);
+    radial-gradient(ellipse at 52% 24%, rgba(255, 255, 255, 0.035), transparent 34%),
+    linear-gradient(180deg, transparent 0%, rgba(8, 11, 17, 0.34) 100%),
+    linear-gradient(112deg, rgba(244, 229, 188, 0.035), transparent 44%);
 }
 
 .detail-hero::before {
   background:
-    linear-gradient(90deg, rgba(8, 11, 17, 0.88), rgba(8, 11, 17, 0.4) 48%, rgba(8, 11, 17, 0.8)),
-    radial-gradient(ellipse at 16% 18%, rgba(244, 229, 188, 0.12), transparent 36%),
-    radial-gradient(ellipse at 84% 24%, rgba(23, 111, 102, 0.11), transparent 40%),
-    url('./assets/generated/service-credit-threshold-v2.webp');
-  background-position: center, center, center, 66% center;
+    linear-gradient(90deg, rgba(8, 11, 17, 0.88), rgba(8, 11, 17, 0.46) 48%, rgba(8, 11, 17, 0.78)),
+    radial-gradient(ellipse at 16% 18%, rgba(244, 229, 188, 0.09), transparent 36%),
+    radial-gradient(ellipse at 84% 24%, rgba(23, 111, 102, 0.08), transparent 40%),
+    url('./assets/generated/financial-guidance-v2.webp');
+  background-position: center, center, center, 62% center;
   background-repeat: no-repeat;
   background-size: auto, auto, auto, cover;
-  opacity: 0.94;
+  opacity: 0.82;
   mask-image: linear-gradient(180deg, black 0%, black 76%, transparent 100%);
 }
 
 [data-route='realEstate'] .detail-hero::before {
   background-image:
-    linear-gradient(90deg, rgba(8, 11, 17, 0.88), rgba(12, 12, 14, 0.42) 48%, rgba(20, 16, 13, 0.84)),
-    radial-gradient(ellipse at 16% 18%, rgba(244, 229, 188, 0.13), transparent 36%),
-    radial-gradient(ellipse at 84% 24%, rgba(181, 78, 55, 0.11), transparent 40%),
-    url('./assets/generated/service-real-estate-threshold-v2.webp');
+    linear-gradient(90deg, rgba(8, 11, 17, 0.88), rgba(12, 12, 14, 0.44) 48%, rgba(20, 16, 13, 0.8)),
+    radial-gradient(ellipse at 16% 18%, rgba(244, 229, 188, 0.1), transparent 36%),
+    radial-gradient(ellipse at 84% 24%, rgba(181, 78, 55, 0.08), transparent 40%),
+    url('./assets/generated/home-planning-v2.webp');
 }
 
 [data-route='seguros'] .detail-hero::before {
   background-image:
-    linear-gradient(90deg, rgba(8, 11, 17, 0.88), rgba(8, 18, 17, 0.42) 48%, rgba(8, 28, 25, 0.84)),
-    radial-gradient(ellipse at 16% 18%, rgba(244, 229, 188, 0.12), transparent 36%),
-    radial-gradient(ellipse at 84% 24%, rgba(20, 184, 166, 0.11), transparent 40%),
-    url('./assets/generated/service-insurance-threshold-v2.webp');
+    linear-gradient(90deg, rgba(8, 11, 17, 0.88), rgba(8, 18, 17, 0.44) 48%, rgba(8, 28, 25, 0.8)),
+    radial-gradient(ellipse at 16% 18%, rgba(244, 229, 188, 0.09), transparent 36%),
+    radial-gradient(ellipse at 84% 24%, rgba(20, 184, 166, 0.09), transparent 40%),
+    url('./assets/generated/family-protection-conversation-v2.webp');
 }
 
 [data-route='contigoPlus'] .detail-hero::before {
@@ -3056,9 +3060,9 @@ summary:focus-visible {
 
 .detail-hero::after {
   background:
-    radial-gradient(ellipse at 52% 24%, rgba(255, 255, 255, 0.042), transparent 34%),
-    linear-gradient(180deg, transparent 0%, rgba(8, 11, 17, 0.46) 100%),
-    linear-gradient(116deg, rgba(244, 229, 188, 0.05), transparent 42%);
+    radial-gradient(ellipse at 52% 24%, rgba(255, 255, 255, 0.028), transparent 34%),
+    linear-gradient(180deg, transparent 0%, rgba(8, 11, 17, 0.36) 100%),
+    linear-gradient(116deg, rgba(244, 229, 188, 0.035), transparent 42%);
 }
 
 .trust-strip::before {
@@ -3298,7 +3302,7 @@ summary:focus-visible {
 .detail-visual:hover .detail-visual-image,
 .about-visual:hover .about-visual-image {
   scale: 1.035;
-  filter: saturate(0.98) contrast(1.06);
+  filter: saturate(1) contrast(1.04) brightness(0.98);
 }
 
 .faq-entry {
@@ -3449,15 +3453,9 @@ summary:focus-visible {
 .route-transition-doors {
   overflow: hidden;
   background:
-    linear-gradient(90deg, rgba(8, 10, 14, 0.96), rgba(8, 10, 14, 0.72), rgba(8, 10, 14, 0.96)),
-    repeating-linear-gradient(
-      90deg,
-      rgba(244, 229, 188, 0.025) 0,
-      rgba(244, 229, 188, 0.025) 1px,
-      transparent 1px,
-      transparent 116px
-    );
-  perspective: 1400px;
+    linear-gradient(90deg, rgba(8, 10, 14, 0.94), rgba(8, 10, 14, 0.72), rgba(8, 10, 14, 0.94)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.018), transparent 48%);
+  perspective: none;
 }
 
 .door-leaf {
@@ -3468,31 +3466,28 @@ summary:focus-visible {
   height: 100%;
   overflow: hidden;
   backface-visibility: hidden;
-  transform-style: preserve-3d;
 }
 
 .door-leaf-left {
   left: 0;
   transform-origin: left center;
   background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04), transparent 34%),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.028), transparent 34%),
     linear-gradient(180deg, #0d0f14 0%, #080b11 52%, #111217 100%);
   box-shadow:
-    inset -2px 0 0 rgba(0, 0, 0, 0.4),
     inset -1px 0 0 var(--door-accent),
-    inset -28px 0 48px rgba(0, 0, 0, 0.3);
+    inset -16px 0 28px rgba(0, 0, 0, 0.22);
 }
 
 .door-leaf-right {
   right: 0;
   transform-origin: right center;
   background:
-    linear-gradient(270deg, rgba(255, 255, 255, 0.04), transparent 34%),
+    linear-gradient(270deg, rgba(255, 255, 255, 0.028), transparent 34%),
     linear-gradient(180deg, #0d0f14 0%, #080b11 52%, #111217 100%);
   box-shadow:
-    inset 2px 0 0 rgba(0, 0, 0, 0.4),
     inset 1px 0 0 var(--door-accent),
-    inset 28px 0 48px rgba(0, 0, 0, 0.3);
+    inset 16px 0 28px rgba(0, 0, 0, 0.22);
 }
 
 .door-arch-half {
@@ -3501,7 +3496,7 @@ summary:focus-visible {
   display: block;
   width: min(36vw, 440px);
   height: min(74vh, 680px);
-  opacity: 0.6;
+  opacity: 0.36;
   pointer-events: none;
 }
 
@@ -3541,7 +3536,7 @@ summary:focus-visible {
   position: absolute;
   top: 0;
   left: 50%;
-  width: 2px;
+  width: 1px;
   height: 100%;
   transform: translateX(-50%);
   background: linear-gradient(
@@ -3551,13 +3546,14 @@ summary:focus-visible {
     var(--door-accent) 72%,
     transparent
   );
-  box-shadow: 0 0 26px 6px var(--door-glow);
+  box-shadow: 0 0 14px 3px var(--door-glow);
 }
 
 .door-grain {
   position: absolute;
   inset: 0;
-  opacity: 0.05;
+  display: none;
+  opacity: 0;
   pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
@@ -3570,10 +3566,10 @@ summary:focus-visible {
   position: relative;
   z-index: 2;
   display: grid;
-  gap: 14px;
+  gap: 10px;
   min-width: min(420px, calc(100vw - 48px));
   place-items: center;
-  padding: 24px;
+  padding: 20px;
   text-align: center;
 }
 
@@ -3584,7 +3580,7 @@ summary:focus-visible {
 .route-transition-route {
   display: inline-block;
   color: var(--door-accent);
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -3594,35 +3590,35 @@ summary:focus-visible {
   display: inline-block;
   color: var(--door-accent);
   font-family: var(--font-heading);
-  font-size: clamp(2rem, 7vw, 5rem);
+  font-size: clamp(1.8rem, 6vw, 4.25rem);
   font-weight: 650;
   letter-spacing: 0;
   text-shadow:
-    0 18px 70px rgba(0, 0, 0, 0.48),
-    0 0 32px var(--door-glow);
+    0 14px 44px rgba(0, 0, 0, 0.38),
+    0 0 20px var(--door-glow);
 }
 
 .page-home::before,
 .detail-hero::before,
 .trust-strip::before {
-  filter: saturate(0.68) contrast(0.95) brightness(0.86);
+  filter: saturate(0.82) contrast(0.98) brightness(0.9);
 }
 
 .page-home::before {
-  opacity: 0.68;
+  opacity: 0.76;
 }
 
 .detail-hero::before {
-  opacity: 0.86;
+  opacity: 0.8;
 }
 
 [data-route='seguros'] .detail-hero::before {
-  opacity: 0.8;
-  filter: saturate(0.62) contrast(0.94) brightness(0.84);
+  opacity: 0.78;
+  filter: saturate(0.78) contrast(0.96) brightness(0.88);
 }
 
 .content-section::before {
-  filter: saturate(0.56) contrast(0.98) brightness(0.82);
+  filter: saturate(0.72) contrast(0.98) brightness(0.9);
 }
 
 .button {
@@ -3759,7 +3755,7 @@ summary:focus-visible {
   background: linear-gradient(90deg, var(--accent), var(--accent-light));
   transform: scaleX(0);
   transform-origin: left center;
-  box-shadow: 0 0 12px rgba(244, 229, 188, 0.4);
+  box-shadow: 0 0 8px rgba(244, 229, 188, 0.28);
 }
 
 /* Header condensado al hacer scroll */
@@ -3776,7 +3772,7 @@ summary:focus-visible {
   padding-bottom: 8px;
   background: rgba(9, 11, 16, 0.93);
   border-bottom-color: rgba(244, 229, 188, 0.18);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.24);
 }
 
 /* Aurora del hero */
@@ -3788,9 +3784,9 @@ summary:focus-visible {
   aspect-ratio: 1;
   border-radius: 50%;
   pointer-events: none;
-  filter: blur(80px);
-  opacity: 0.4;
-  will-change: transform;
+  filter: blur(50px);
+  opacity: 0.16;
+  will-change: auto;
   background: radial-gradient(
     circle,
     color-mix(in srgb, var(--accent) 26%, transparent),
@@ -3881,26 +3877,26 @@ summary:focus-visible {
   pointer-events: none;
   opacity: 0;
   background:
-    radial-gradient(ellipse at 50% 78%, rgba(20, 184, 166, 0.22), transparent 58%),
-    radial-gradient(ellipse at 80% 30%, rgba(20, 184, 166, 0.1), transparent 50%);
+    radial-gradient(ellipse at 50% 78%, rgba(20, 184, 166, 0.14), transparent 58%),
+    radial-gradient(ellipse at 80% 30%, rgba(20, 184, 166, 0.07), transparent 50%);
 }
 
 /* Glow del cursor (el cursor nativo se mantiene) */
 .cursor-glow {
   position: fixed;
-  top: -180px;
-  left: -180px;
-  width: 360px;
-  height: 360px;
+  top: -140px;
+  left: -140px;
+  width: 280px;
+  height: 280px;
   border-radius: 50%;
   pointer-events: none;
   z-index: 9990;
   opacity: 0;
   mix-blend-mode: screen;
-  will-change: transform;
+  will-change: auto;
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--accent) 10%, transparent),
+    color-mix(in srgb, var(--accent) 7%, transparent),
     transparent 62%
   );
 }
@@ -3933,7 +3929,7 @@ summary:focus-visible {
 @media (max-width: 720px) {
   .hero-aurora {
     width: 62vw;
-    filter: blur(50px);
+    filter: blur(38px);
   }
 
   .method-flow {

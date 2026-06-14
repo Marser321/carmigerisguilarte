@@ -98,8 +98,8 @@ const servicePortalBadges: Record<Locale, Record<RouteId, string>> = {
 };
 
 const routeTransitionTiming = {
-  closeMs: 380,
-  openMs: 460,
+  closeMs: 300,
+  openMs: 390,
   reducedMs: 90,
 } as const;
 
@@ -368,26 +368,33 @@ function App() {
 
       const isCompact = window.matchMedia('(max-width: 1040px)').matches;
       const lowPower =
+        window.matchMedia('(max-width: 720px)').matches ||
         window.matchMedia('(pointer: coarse)').matches ||
         (navigator.hardwareConcurrency ?? 8) <= 4;
 
-      root.querySelectorAll<HTMLElement>('.gsap-reveal').forEach((element) => {
-        gsap.fromTo(
-          element,
-          { opacity: 0, y: 34 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.85,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: element,
-              start: 'top 84%',
-              once: true,
-            },
+      const revealElements = Array.from(
+        root.querySelectorAll<HTMLElement>('.gsap-reveal'),
+      );
+
+      if (revealElements.length) {
+        gsap.set(revealElements, { autoAlpha: 0, y: 22 });
+
+        ScrollTrigger.batch(revealElements, {
+          start: 'top 86%',
+          once: true,
+          batchMax: 4,
+          onEnter: (elements) => {
+            gsap.to(elements, {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.62,
+              ease: 'power2.out',
+              stagger: 0.07,
+              overwrite: 'auto',
+            });
           },
-        );
-      });
+        });
+      }
 
       root
         .querySelectorAll<HTMLElement>('[data-split-mask]')
@@ -404,13 +411,13 @@ function App() {
 
           gsap.fromTo(
             words,
-            { yPercent: 130 },
+            { yPercent: 108 },
             {
               yPercent: 0,
-              duration: 0.92,
-              ease: 'power3.out',
-              stagger: 0.045,
-              delay: isHeroHeading ? 0.55 : 0,
+              duration: 0.72,
+              ease: 'power2.out',
+              stagger: 0.032,
+              delay: isHeroHeading ? 0.42 : 0,
               scrollTrigger: {
                 trigger: heading,
                 start: 'top 88%',
@@ -436,10 +443,10 @@ function App() {
             {
               opacity: 1,
               y: 0,
-              duration: 0.9,
-              ease: 'power3.out',
-              stagger: 0.14,
-              delay: 0.4,
+              duration: 0.68,
+              ease: 'power2.out',
+              stagger: 0.09,
+              delay: 0.28,
             },
           );
         }
@@ -451,7 +458,7 @@ function App() {
         gsap.to(progressFill, {
           scaleX: 1,
           ease: 'none',
-          scrollTrigger: { start: 0, end: 'max', scrub: 0.4 },
+          scrollTrigger: { start: 0, end: 'max', scrub: true },
         });
       }
 
@@ -476,23 +483,24 @@ function App() {
           .fromTo(
             '.trust-rule',
             { scaleX: 0 },
-            { scaleX: 1, duration: 0.8, ease: 'power2.out', stagger: 0.12 },
+            { scaleX: 1, duration: 0.56, ease: 'power2.out', stagger: 0.08 },
             0,
           )
           .fromTo(
             trustItems,
             { opacity: 0, y: 20 },
-            { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', stagger: 0.12 },
+            { opacity: 1, y: 0, duration: 0.58, ease: 'power2.out', stagger: 0.08 },
             0.05,
           )
           .fromTo(
             '.trust-item strong',
-            { clipPath: 'inset(0 100% 0 0)' },
+            { opacity: 0, y: 8 },
             {
-              clipPath: 'inset(0 0% 0 0)',
-              duration: 0.8,
+              opacity: 1,
+              y: 0,
+              duration: 0.55,
               ease: 'power2.out',
-              stagger: 0.12,
+              stagger: 0.08,
             },
             0.25,
           );
@@ -516,7 +524,7 @@ function App() {
                 trigger: methodList,
                 start: 'top 78%',
                 end: 'bottom 62%',
-                scrub: 0.5,
+                scrub: true,
               },
             },
           );
@@ -541,7 +549,7 @@ function App() {
             trigger: contigoBand,
             start: 'top 92%',
             end: 'bottom 12%',
-            scrub: 1,
+            scrub: 0.2,
           },
         });
 
@@ -565,7 +573,7 @@ function App() {
                 trigger: footer,
                 start: 'top bottom',
                 end: 'bottom bottom',
-                scrub: 0.6,
+                scrub: true,
               },
             },
           );
@@ -577,9 +585,9 @@ function App() {
           {
             opacity: 1,
             y: 0,
-            duration: 0.8,
-            ease: 'power3.out',
-            stagger: 0.1,
+            duration: 0.64,
+            ease: 'power2.out',
+            stagger: 0.07,
             scrollTrigger: { trigger: footer, start: 'top 94%', once: true },
           },
         );
@@ -731,12 +739,12 @@ function ProgressManifest({ content }: ProgressManifestProps) {
       elements.forEach((el) => {
         gsap.fromTo(
           el,
-          { opacity: 0, y: 30 },
+          { opacity: 0, y: 20 },
           {
             opacity: 1,
             y: 0,
-            duration: 1.2,
-            ease: 'power3.out',
+            duration: 0.72,
+            ease: 'power2.out',
             scrollTrigger: {
               trigger: el,
               start: 'top 85%',
@@ -756,12 +764,12 @@ function ProgressManifest({ content }: ProgressManifestProps) {
           {
             opacity: 1,
             ease: 'none',
-            stagger: 0.06,
+            stagger: 0.045,
             scrollTrigger: {
               trigger: highlight,
               start: 'top 78%',
               end: 'top 32%',
-              scrub: 0.6,
+              scrub: true,
             },
           },
         );
@@ -919,9 +927,9 @@ function DoorPathExperience({
               href={route.path}
               key={path.title}
               onClick={(event) => onInternalLink(event, route.path)}
-              whileHover={{ y: -8 }}
-              whileTap={{ scale: 0.99 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.995 }}
+              transition={{ duration: 0.22, ease: [0.25, 1, 0.5, 1] }}
             >
               <span className="door-path-card-number" aria-hidden="true">
                 {String(index + 1).padStart(2, '0')}

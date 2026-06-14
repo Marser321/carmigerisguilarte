@@ -17,8 +17,8 @@ export default function CursorGlow() {
       return;
     }
 
-    const xTo = gsap.quickTo(glow, 'x', { duration: 0.55, ease: 'power3.out' });
-    const yTo = gsap.quickTo(glow, 'y', { duration: 0.55, ease: 'power3.out' });
+    const xTo = gsap.quickTo(glow, 'x', { duration: 0.32, ease: 'power2.out' });
+    const yTo = gsap.quickTo(glow, 'y', { duration: 0.32, ease: 'power2.out' });
     let visible = false;
 
     const handleMove = (event: PointerEvent) => {
@@ -27,13 +27,13 @@ export default function CursorGlow() {
 
       if (!visible) {
         visible = true;
-        gsap.to(glow, { opacity: 1, duration: 0.6, overwrite: 'auto' });
+        gsap.to(glow, { opacity: 1, duration: 0.36, overwrite: 'auto' });
       }
     };
 
     const handleLeave = () => {
       visible = false;
-      gsap.to(glow, { opacity: 0, duration: 0.4, overwrite: 'auto' });
+      gsap.to(glow, { opacity: 0, duration: 0.24, overwrite: 'auto' });
     };
 
     window.addEventListener('pointermove', handleMove, { passive: true });

@@ -191,7 +191,7 @@ export const mediaManifest: Record<string, MediaManifestItem> = {
     kind: 'image',
     usage: 'contigo',
     aspect: '1:1',
-    alt: 'Retrato profesional de Carmigeli Guilarte en su oficina de Orlando, con el skyline y palmeras al fondo.',
+    alt: 'Asesora profesional en una oficina cálida de Florida, con luz natural y palmeras al fondo.',
     prompt:
       'A professional and warm Hispanic female financial advisor with long dark hair, smiling gently, talking to a client in a modern, dark luxury office in Orlando, Florida, with soft warm golden and deep teal lighting accents, a large green plant in the background, elegant luxury minimalist aesthetic, high-end photography, soft focus, authentic emotion, 8k, negative space for layout balance, no readable text.',
     negativePrompt:
@@ -207,7 +207,7 @@ export const mediaManifest: Record<string, MediaManifestItem> = {
     kind: 'image',
     usage: 'about',
     aspect: '1:1',
-    alt: 'Carmigeli Guilarte conversando con serenidad con una pareja en su oficina de Central Florida.',
+    alt: 'Asesora conversando con serenidad con una pareja en una oficina de Central Florida.',
     prompt:
       'Professional Hispanic female advisor calmly explaining a financial and home-planning path to a client across a dark glass desk in a refined modern office in Orlando, Florida, warm natural light, subtle architectural lines, plant in the background, premium editorial photography, negative space for website typography.',
     negativePrompt:
@@ -459,17 +459,17 @@ export const mediaManifest: Record<string, MediaManifestItem> = {
 };
 
 export const routeVisualMediaIds: Record<VisualRouteId, string> = {
-  home: 'home-decision-map-v1',
-  finanzas: 'service-credit-threshold-v2',
-  realEstate: 'service-real-estate-threshold-v2',
-  seguros: 'service-insurance-threshold-v2',
+  home: 'advisor-conversation-v2',
+  finanzas: 'financial-guidance-v2',
+  realEstate: 'home-planning-v2',
+  seguros: 'family-protection-conversation-v2',
   contigoPlus: 'contigo-plus-platform-v1',
 };
 
 export const serviceCardMediaIds: Partial<Record<VisualRouteId, string>> = {
-  finanzas: 'service-credit-threshold-v2',
-  realEstate: 'service-real-estate-threshold-v2',
-  seguros: 'service-insurance-threshold-v2',
+  finanzas: 'financial-guidance-v2',
+  realEstate: 'home-planning-v2',
+  seguros: 'family-protection-conversation-v2',
 };
 
 export function getMediaAsset(mediaId: string): MediaManifestItem | undefined {

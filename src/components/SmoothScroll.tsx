@@ -24,6 +24,7 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
       }
 
       const lowPower =
+        window.matchMedia('(max-width: 720px)').matches ||
         window.matchMedia('(pointer: coarse)').matches ||
         (navigator.hardwareConcurrency ?? 8) <= 4;
 
@@ -32,17 +33,18 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
       }
 
       const lenis = new Lenis({
-        duration: 0.72,
-        easing: (t) => 1 - Math.pow(1 - t, 3),
+        duration: 0.38,
+        easing: (t) => 1 - Math.pow(1 - t, 2),
         orientation: 'vertical',
         gestureOrientation: 'vertical',
         smoothWheel: true,
-        wheelMultiplier: 0.92,
-        touchMultiplier: 1.15,
+        wheelMultiplier: 1,
+        touchMultiplier: 1,
       });
 
       lenisRef.current = lenis;
       lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.lagSmoothing(0);
 
       const updatePhysics = (time: number) => {
         lenis.raf(time * 1000);

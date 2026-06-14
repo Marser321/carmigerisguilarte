@@ -185,11 +185,11 @@ export const homeContent: Record<Locale, HomeContent> = {
     },
     hero: {
       eyebrow: 'Carmigeli Guilarte | Central Florida',
-      title: 'Ordena tu camino antes de decidir tu próximo hogar.',
-      body: 'Primero claridad, luego decisión: acompaño a familias latinas en Central Florida a entender su etapa financiera, preparar una compra con criterio y proteger lo que están construyendo, en español e inglés.',
+      title: 'Comprende tus opciones antes de decidir.',
+      body: 'Carmigeli acompaña a familias latinas en Central Florida a ordenar crédito, preparar decisiones de vivienda y cuidar salud, familia y patrimonio con una guía clara en español e inglés.',
       primaryCta: 'Agendar evaluación de claridad',
       secondaryCta: 'Ver cómo se conecta todo',
-      proof: ['LPT Realty', 'Seguros según licencia aplicable', 'Guía en español e inglés'],
+      proof: ['Salud, crédito y patrimonio', 'LPT Realty', 'Guía en español e inglés'],
     },
     manifesto: {
       highlight: 'No necesitas decidir más rápido. Necesitas entender mejor.',
@@ -197,34 +197,34 @@ export const homeContent: Record<Locale, HomeContent> = {
       footer: 'La claridad empieza cuando finanzas, vivienda y protección dejan de verse como piezas separadas.',
     },
     map: {
-      center: 'Tu ruta antes de avanzar',
+      center: 'Comprender antes de decidir',
       nodes: [
         {
           title: 'Ordenar',
-          body: 'Saber qué está listo y qué necesita atención.',
+          body: 'Ver qué está listo y qué necesita atención.',
         },
         {
           title: 'Comprar',
-          body: 'Preparar la decisión de vivienda con contexto local.',
+          body: 'Mirar vivienda con números, etapa familiar y contexto local.',
         },
         {
           title: 'Proteger',
-          body: 'Cuidar ingresos, familia y patrimonio en construcción.',
+          body: 'Cuidar salud, familia y patrimonio en construcción.',
         },
       ],
     },
     trust: [
-      { label: 'Comunidad', value: 'Familias latinas en Central Florida' },
-      { label: 'Enfoque', value: 'Educación clara antes de vender' },
-      { label: 'Ruta', value: 'Finanzas, vivienda y protección familiar' },
+      { label: 'Promesa', value: 'Comprender antes de decidir' },
+      { label: 'Enfoque', value: 'Salud, crédito y patrimonio' },
+      { label: 'Ruta', value: 'Una voz, una guía, un propósito' },
     ],
     about: {
       eyebrow: 'Sobre Carmigeli',
       title: 'Una guía para familias que quieren avanzar con más claridad.',
       body: 'Carmigeli conecta educación financiera, real estate y seguros porque en la vida de una familia esas decisiones se afectan entre sí. Comprar vivienda, organizar documentos o revisar protección no son conversaciones aisladas: forman parte del mismo camino. Verlas juntas te da más control sobre el conjunto, y evita pagar por respuestas sueltas que no se hablan entre sí.',
       quote: 'Mi trabajo no es empujarte a comprar ni a elegir rápido; es ayudarte a ver qué paso tiene sentido para tu etapa.',
-      mediaId: 'advisor-conversation-v2',
-      imageLabel: 'Conversación de guía humana',
+      mediaId: 'financial-guidance-v2',
+      imageLabel: 'Acompañamiento humano',
       chapters: [
         {
           verb: 'Ordenar',
@@ -244,15 +244,15 @@ export const homeContent: Record<Locale, HomeContent> = {
       ],
     },
     services: {
-      eyebrow: 'Tres puertas, una misma asesora',
-      title: 'Elige la puerta que ordena lo que viene después.',
-      body: 'Finanzas, vivienda y seguros no se deciden por separado en la vida real. Verlos con una misma asesora ayuda a repetir menos, entender más y cuidar mejor cada paso.',
+      eyebrow: 'Una voz, una guía, un propósito',
+      title: 'Crédito, vivienda y protección dentro de una misma ruta.',
+      body: 'La vida real no separa la salud, el crédito y el patrimonio en departamentos. Carmigeli ayuda a mirar el cuadro completo para entender mejor, repetir menos y decidir con más calma.',
       paths: [
         {
           icon: 'finances',
-          title: 'Ordenar antes de moverte.',
-          body: 'Prioridades, documentos, compromisos y hábitos para saber qué conviene atender antes de comprar o proteger.',
-          cta: 'Abrir orden financiero',
+          title: 'Entender tu crédito antes de moverte.',
+          body: 'Prioridades, documentos, compromisos y hábitos para saber qué conviene atender antes de una decisión grande.',
+          cta: 'Abrir claridad financiera',
         },
         {
           icon: 'home',
@@ -263,15 +263,15 @@ export const homeContent: Record<Locale, HomeContent> = {
         {
           icon: 'protection',
           title: 'Proteger lo que ya estás construyendo.',
-          body: 'Orientación para revisar qué merece cuidado cuando cambian tus ingresos, tu familia, tu hogar o tu etapa.',
+          body: 'Orientación para revisar qué merece cuidado cuando cambian tu salud, tus ingresos, tu familia, tu hogar o tu etapa.',
           cta: 'Abrir protección familiar',
         },
       ],
     },
     synergy: {
-      center: 'Una misma asesora ve el cuadro completo',
+      center: 'Una misma guía ve el cuadro completo',
       ariaLabel:
-        'Diagrama de sinergia: orden financiero, compra de vivienda y protección familiar conectados por una misma asesora.',
+        'Diagrama de sinergia: crédito, compra de vivienda y protección familiar conectados por una misma guía.',
       nodes: [
         { verb: 'Ordenar', note: 'Entender tu etapa financiera.' },
         { verb: 'Comprar', note: 'Preparar vivienda con contexto local.' },
@@ -283,7 +283,7 @@ export const homeContent: Record<Locale, HomeContent> = {
         'La protección sostiene lo que tanto costó ordenar.',
       ],
       caption:
-        'Tres necesidades que se afectan entre sí, atendidas en un mismo sitio: una conversación que conoce tu cuadro completo, menos duplicidad y costos más razonables según tu etapa.',
+        'Tres necesidades que se afectan entre sí, atendidas desde una conversación que conoce tu cuadro completo: menos duplicidad, más claridad y mejores preguntas según tu etapa.',
     },
     storyRail: {
       eyebrow: 'Recorrido guiado',
@@ -479,11 +479,11 @@ export const homeContent: Record<Locale, HomeContent> = {
     },
     hero: {
       eyebrow: 'Carmigeli Guilarte | Central Florida',
-      title: 'Organize the path before your next home decision.',
-      body: 'Clarity first, decision second: I help Latino and bilingual families in Central Florida understand their financial stage, prepare a home decision with judgment, and protect what they are building in Spanish and English.',
+      title: 'Understand your options before you decide.',
+      body: 'Carmigeli guides Latino and bilingual families in Central Florida through credit readiness, home decisions, and health, family, and wealth protection with clear guidance in Spanish and English.',
       primaryCta: 'Schedule Clarity Evaluation',
       secondaryCta: 'See How It Connects',
-      proof: ['LPT Realty', 'Insurance guidance as applicable', 'Spanish & English guidance'],
+      proof: ['Health, credit, and wealth', 'LPT Realty', 'Spanish & English guidance'],
     },
     manifesto: {
       highlight: 'You do not need to decide faster. You need to understand better.',
@@ -491,34 +491,34 @@ export const homeContent: Record<Locale, HomeContent> = {
       footer: 'Clarity begins when finances, home decisions, and protection stop feeling like separate conversations.',
     },
     map: {
-      center: 'Your path before moving forward',
+      center: 'Understand before deciding',
       nodes: [
         {
           title: 'Organize',
-          body: 'See what is ready and what needs attention.',
+          body: 'See what is ready and what needs attention first.',
         },
         {
           title: 'Buy',
-          body: 'Prepare a home decision with local context.',
+          body: 'Look at housing with numbers, family stage, and local context.',
         },
         {
           title: 'Protect',
-          body: 'Care for income, family, and what you are building.',
+          body: 'Care for health, family, income, and what you are building.',
         },
       ],
     },
     trust: [
-      { label: 'Community', value: 'Latino families in Central Florida' },
-      { label: 'Approach', value: 'Clear education before a sale' },
-      { label: 'Path', value: 'Finances, home, and family protection' },
+      { label: 'Promise', value: 'Understand before deciding' },
+      { label: 'Focus', value: 'Health, credit, and wealth' },
+      { label: 'Path', value: 'One voice, one guide, one purpose' },
     ],
     about: {
       eyebrow: 'About Carmigeli',
       title: 'Guidance for families who want to move forward with more clarity.',
       body: 'Carmigeli connects financial education, real estate, and insurance because family decisions affect each other. Buying a home, organizing documents, or reviewing protection are not separate conversations; they are part of the same path. Seeing them together gives you more control over the whole, and avoids paying for scattered answers that never talk to each other.',
       quote: 'My work is not to push you to buy or choose quickly; it is to help you see which step makes sense for your stage.',
-      mediaId: 'advisor-conversation-v2',
-      imageLabel: 'Human guidance conversation',
+      mediaId: 'financial-guidance-v2',
+      imageLabel: 'Human guidance',
       chapters: [
         {
           verb: 'Organize',
@@ -538,15 +538,15 @@ export const homeContent: Record<Locale, HomeContent> = {
       ],
     },
     services: {
-      eyebrow: 'Three doors, one advisor',
-      title: 'Choose the door that organizes what comes next.',
-      body: 'Finances, housing, and insurance are not decided separately in real life. Seeing them with one advisor helps you repeat less, understand more, and care for each step with better context.',
+      eyebrow: 'One voice, one guide, one purpose',
+      title: 'Credit, housing, and protection inside one guided path.',
+      body: 'Real life does not separate health, credit, and wealth into departments. Carmigeli helps families see the full picture, repeat less, and decide with more calm.',
       paths: [
         {
           icon: 'finances',
-          title: 'Organize before you move.',
-          body: 'Priorities, documents, commitments, and habits that show what needs attention before buying or protecting.',
-          cta: 'Open Financial Order',
+          title: 'Understand your credit before you move.',
+          body: 'Priorities, documents, commitments, and habits that show what needs attention before a larger decision.',
+          cta: 'Open Financial Clarity',
         },
         {
           icon: 'home',
@@ -557,15 +557,15 @@ export const homeContent: Record<Locale, HomeContent> = {
         {
           icon: 'protection',
           title: 'Protect what you are building.',
-          body: 'Guidance to review what deserves care when income, family, home, or stage changes.',
+          body: 'Guidance to review what deserves care when health, income, family, home, or stage changes.',
           cta: 'Open Family Protection',
         },
       ],
     },
     synergy: {
-      center: 'One advisor sees the full picture',
+      center: 'One guide sees the full picture',
       ariaLabel:
-        'Synergy diagram: financial order, home buying, and family protection connected through one advisor.',
+        'Synergy diagram: credit, home buying, and family protection connected through one guide.',
       nodes: [
         { verb: 'Organize', note: 'Understand your financial stage.' },
         { verb: 'Buy', note: 'Prepare a home decision with local context.' },
@@ -577,7 +577,7 @@ export const homeContent: Record<Locale, HomeContent> = {
         'Protection supports what took effort to organize.',
       ],
       caption:
-        'Three needs that affect each other, looked after in one place: one conversation that knows your full picture, less duplication, and more reasonable costs for your stage.',
+        'Three needs that affect each other, handled through one conversation that knows your full picture: less duplication, more clarity, and better questions for your stage.',
     },
     storyRail: {
       eyebrow: 'Guided Path',
